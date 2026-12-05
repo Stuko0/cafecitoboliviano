@@ -50,10 +50,10 @@ const fullTitle = title.includes(settings.name) ? title : `${title} | ${settings
   <body>
     <Header />
     <main id="contenido">
+      <SidebarToggle />
       <slot />
     </main>
     <Footer />
-    <SidebarToggle />
     <Popups />
   </body>
 </html>

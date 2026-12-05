@@ -2,20 +2,25 @@
 import Icon from './Icon.astro';
 ---
 
-<button class="sidebar-reveal" type="button" data-sidebar-reveal title="Mostrar la columna lateral">
-  <Icon name="arrow" />
-  Mostrar columna
-</button>
+<div class="container sidebar-trigger-wrap">
+  <button class="sidebar-trigger" type="button" data-sidebar-open>
+    <Icon name="arrow" />
+    Mostrar columna lateral
+  </button>
+</div>
+
+<div class="sidebar-scrim" data-sidebar-scrim aria-hidden="true"></div>
 
 <script>
   const KEY = 'cb_sidebar_folded';
-  const reveal = document.querySelector<HTMLElement>('[data-sidebar-reveal]');
+  const body = document.body;
 
-  function apply(folded: boolean, persist = true) {
+  function setFolded(folded: boolean, persist = true) {
+    body.classList.toggle('is-sidebar-folded', folded);
     document.querySelectorAll('.site-content').forEach((el) => {
       el.classList.toggle('is-folded', folded);
     });
-    reveal?.classList.toggle('is-visible', folded);
+    if (!folded) closeDrawer();
     if (persist) {
       try {
         window.localStorage.setItem(KEY, folded ? '1' : '0');
@@ -25,16 +30,39 @@ import Icon from './Icon.astro';
     }
   }
 
+  function openDrawer() {
+    body.classList.add('is-drawer-open');
+  }
+
+  function closeDrawer() {
+    body.classList.remove('is-drawer-open');
+  }
+
   let stored = false;
   try {
     stored = window.localStorage.getItem(KEY) === '1';
   } catch {
     stored = false;
   }
-  apply(stored, false);
+  setFolded(stored, false);
+
+  document.querySelectorAll('[data-sidebar-open]').forEach((btn) => {
+    btn.addEventListener('click', openDrawer);
+  });
+
+  document.querySelectorAll('[data-drawer-close]').forEach((btn) => {
+    btn.addEventListener('click', closeDrawer);
+  });
+
+  document.querySelectorAll('[data-sidebar-scrim]').forEach((scrim) => {
+    scrim.addEventListener('click', closeDrawer);
+  });
 
   document.querySelectorAll('[data-sidebar-fold]').forEach((btn) => {
-    btn.addEventListener('click', () => apply(true));
+    btn.addEventListener('click', () => setFolded(true));
   });
-  reveal?.addEventListener('click', () => apply(false));
+
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape') closeDrawer();
+  });
 </script>
