@@ -34,7 +34,7 @@ export const partB: Post[] = [
       { type: 'quote', text: 'Una ruta de café no se mide en kilómetros, se mide en cuántas conversaciones caben en una tarde.' },
     ],
     seo: {
-      title: 'Rutas de café por Cochabamba | Cafecito Boliviano',
+      title: 'Rutas de café por Cochabamba | Café Posdata',
       description: 'Cinco paradas de café en Cochabamba: tostadurías, bares clásicos y especialidad.',
       keywords: ['Cochabamba', 'rutas de café', 'cafeterías'],
     },
@@ -74,7 +74,7 @@ export const partB: Post[] = [
       { type: 'p', text: 'Cata de lotes nuevos en La Paz y taller de gestión para cafeterías en Santa Cruz.' },
     ],
     seo: {
-      title: 'Resumen de noticias del café, 14 de noviembre de 2026 | Cafecito Boliviano',
+      title: 'Resumen de noticias del café, 14 de noviembre de 2026 | Café Posdata',
       description: 'Precio al alza, crédito para productores y campeonato de baristas en el resumen semanal.',
       keywords: ['resumen semanal', 'precio del café', 'barismo'],
     },
@@ -111,7 +111,7 @@ export const partB: Post[] = [
       { type: 'p', text: 'Para la tostaduría, cumplir bien la normativa cuesta poco y evita problemas en fiscalización. Para el consumidor, leer la etiqueta evita la compra por impulso de un café que ya perdió su ventana.' },
     ],
     seo: {
-      title: 'Etiquetado de café en Bolivia: qué exige la norma | Cafecito Boliviano',
+      title: 'Etiquetado de café en Bolivia: qué exige la norma | Café Posdata',
       description: 'Obligaciones de etiquetado para sobre de café y datos que el consumidor valora.',
       keywords: ['etiquetado', 'normativa', 'empaques'],
     },
@@ -147,7 +147,7 @@ export const partB: Post[] = [
       { type: 'p', text: 'Recomendación práctica: pedir el desglose por escrito y compararlo con el de otras cooperativas de la misma zona antes de decidir dónde entregar.' },
     ],
     seo: {
-      title: 'Cómo se reparte el precio del café en cooperativas | Cafecito Boliviano',
+      title: 'Cómo se reparte el precio del café en cooperativas | Café Posdata',
       description: 'Desglose de descuentos entre el precio de referencia y el pago final al productor.',
       keywords: ['cooperativas', 'precio del café', 'Caranavi'],
     },
@@ -183,7 +183,7 @@ export const partB: Post[] = [
       { type: 'p', text: 'Ejercicio recomendado: tome la misma referencia, aplique tres perfiles con distinto tiempo de desarrollo y cata las tres muestras el día siguiente. La diferencia se entiende mejor con la taza que con el gráfico.' },
     ],
     seo: {
-      title: 'Cómo leer una curva de tueste | Cafecito Boliviano',
+      title: 'Cómo leer una curva de tueste | Café Posdata',
       description: 'Punto de chasquido, desarrollo y lectura mínima de la curva de tueste.',
       keywords: ['tueste', 'curva', 'fundamentos'],
     },
@@ -219,7 +219,7 @@ export const partB: Post[] = [
       { type: 'p', text: 'Registro recomendado: una hoja por semana con lo revisado, lo corregido y las piezas que quedaron pendientes. Con seis meses de registro se anticipa el mantenimiento mayor.' },
     ],
     seo: {
-      title: 'Mantenimiento de tostadura de café | Cafecito Boliviano',
+      title: 'Mantenimiento de tostadura de café | Café Posdata',
       description: 'Rutina semanal de mantenimiento para tostaduras pequeñas.',
       keywords: ['equipos', 'tueste', 'mantenimiento'],
     },
@@ -256,7 +256,7 @@ export const partB: Post[] = [
       { type: 'p', text: 'Herramienta mínima: una hoja de cálculo con costo por receta y un conteo diario de bebidas vendidas. Con eso alcanza para decidir dónde está el problema.' },
     ],
     seo: {
-      title: 'Costos de una cafetería: qué medir | Cafecito Boliviano',
+      title: 'Costos de una cafetería: qué medir | Café Posdata',
       description: 'Materia prima, costo laboral, alquiler y desperdicio: las cuatro cifras de gestión.',
       keywords: ['gestión', 'cafetería', 'costos'],
     },
@@ -292,7 +292,7 @@ export const partB: Post[] = [
       { type: 'p', text: 'Para quien ya trabaja en una cafetería, la ruta más eficiente suele ser combinada: curso corto de fundamentos más práctica supervisada durante tres meses.' },
     ],
     seo: {
-      title: 'Formación de baristas en Bolivia | Cafecito Boliviano',
+      title: 'Formación de baristas en Bolivia | Café Posdata',
       description: 'Escuelas de café, talleres y aprendizaje en barra: tres rutas para formarse como barista.',
       keywords: ['barismo', 'formación', 'capacitación'],
     },
@@ -327,7 +327,7 @@ export const partB: Post[] = [
       { type: 'p', text: 'El siguiente dato a mirar será la participación de las cooperativas en la exportación directa, que ha crecido en los últimos dos años y cambia el reparto del valor en origen.' },
     ],
     seo: {
-      title: 'Exportación de café de Bolivia: cifras del trimestre | Cafecito Boliviano',
+      title: 'Exportación de café de Bolivia: cifras del trimestre | Café Posdata',
       description: 'Volumen en baja y valor estable en las exportaciones bolivianas de café.',
       keywords: ['exportación', 'estadísticas', 'café boliviano'],
     },
@@ -362,7 +362,7 @@ export const partB: Post[] = [
       { type: 'p', text: 'Recomendación: antes de arrancar un plantío nuevo, comparar el rendimiento esperado con el costo de manejo de tres años, no con el de la primera cosecha.' },
     ],
     seo: {
-      title: 'Sombra y variedad en la caficultura boliviana | Cafecito Boliviano',
+      title: 'Sombra y variedad en la caficultura boliviana | Café Posdata',
       description: 'Modelos de sombra, variedades y densidad de plantación en fincas de los Yungas.',
       keywords: ['caficultura', 'sombra', 'variedades'],
     },
@@ -397,7 +397,7 @@ export const partB: Post[] = [
       { type: 'p', text: 'La práctica que mejor funciona en la zona: renovar el plantío por partes, manteniendo producción mientras se evalúa el desempeño de la variedad nueva en dos campañas.' },
     ],
     seo: {
-      title: 'Típica o Caturra para plantar en los Yungas | Cafecito Boliviano',
+      title: 'Típica o Caturra para plantar en los Yungas | Café Posdata',
       description: 'Comparativa de rendimiento, manejo y mercado entre Típica y Caturra en Bolivia.',
       keywords: ['variedades', 'Típica', 'Caturra', 'Yungas'],
     },
@@ -432,7 +432,7 @@ export const partB: Post[] = [
       { type: 'p', text: 'Para el consumidor: si quiere una bebida larga con carácter de espresso, pida lungo; si quiere una taza suave y caliente, pida americano.' },
     ],
     seo: {
-      title: 'Qué es un lungo y cómo se diferencia del espresso | Cafecito Boliviano',
+      title: 'Qué es un lungo y cómo se diferencia del espresso | Café Posdata',
       description: 'Dosis, rendimiento y diferencia entre lungo y americano.',
       keywords: ['lungo', 'espresso', 'bebidas'],
     },
@@ -466,7 +466,7 @@ export const partB: Post[] = [
       { type: 'p', text: 'Reconectar el café caliente más de una vez degrada el sabor y multiplica la acidez. Si quedó más de la mitad, mejor guardarlo enfriado en la nevera y usarlo en el día.' },
     ],
     seo: {
-      title: 'Qué hacer con el café sobrante | Cafecito Boliviano',
+      title: 'Qué hacer con el café sobrante | Café Posdata',
       description: 'Tres usos para el café de la mañana que sobró, sin desperdiciarlo.',
       keywords: ['recetas', 'café frío', 'consumidor'],
     },
@@ -501,7 +501,7 @@ export const partB: Post[] = [
       { type: 'quote', text: 'Lo sostenible no es lo que se ve bonito en la góndola, es lo que se cumple después de que el cliente se va.' },
     ],
     seo: {
-      title: 'Empaques compostables de café: qué mirar | Cafecito Boliviano',
+      title: 'Empaques compostables de café: qué mirar | Café Posdata',
       description: 'Condiciones para que un empaque compostable tenga sentido en la práctica.',
       keywords: ['empaques', 'sostenibilidad'],
     },
@@ -527,7 +527,7 @@ export const partB: Post[] = [
       { type: 'p', text: 'Texto pendiente de segunda ronda de edición. Falta confirmar cifras de rendimiento por hectárea con la entrevistada.' },
     ],
     seo: {
-      title: 'Entrevista a productora de Sud Yungas | Cafecito Boliviano',
+      title: 'Entrevista a productora de Sud Yungas | Café Posdata',
       description: 'Segunda cosecha vista por una productora de Sud Yungas.',
       keywords: ['Yungas', 'entrevista'],
     },
@@ -553,7 +553,7 @@ export const partB: Post[] = [
       { type: 'p', text: 'Contenido programado. Pendiente de incorporar cifras del informe de cosecha y de cerrar la entrevista con la cooperativa de referencia.' },
     ],
     seo: {
-      title: 'Guía de origen: café del Pando | Cafecito Boliviano',
+      title: 'Guía de origen: café del Pando | Café Posdata',
       description: 'Zonas, cosecha y logística del café del departamento de Pando.',
       keywords: ['Pando', 'guía de origen'],
     },
@@ -579,7 +579,7 @@ export const partB: Post[] = [
       { type: 'p', text: 'En revisión. Falta verificar el marco normativo vigente y contrastar el escenario con datos de las últimas dos campañas.' },
     ],
     seo: {
-      title: 'Precio mínimo de referencia para el productor | Cafecito Boliviano',
+      title: 'Precio mínimo de referencia para el productor | Café Posdata',
       description: 'Escenarios de un precio mínimo de referencia en el mercado cafetalero boliviano.',
       keywords: ['precio mínimo', 'política pública', 'café'],
     },

@@ -44,7 +44,7 @@ export const partA: Post[] = [
       { type: 'p', text: 'La semana entrante publicaremos el seguimiento de la cosecha en Caranavi y una guía actualizada de precios de compra de café verde. Si tiene algo que aportar a esta cobertura, escriba a la redacción.' },
     ],
     seo: {
-      title: 'Resumen de noticias del café, 5 de diciembre de 2026 | Cafecito Boliviano',
+      title: 'Resumen de noticias del café, 5 de diciembre de 2026 | Café Posdata',
       description: 'Cosecha adelantada en los Yungas, precio de referencia al alza y apertura del Café Presidencial 2026.',
       keywords: ['café Bolivia', 'resumen semanal', 'cosecha', 'precio del café'],
     },
@@ -82,7 +82,7 @@ export const partA: Post[] = [
       { type: 'p', text: 'Para el consumidor, el efecto se verá en enero. Las tostadurías que trabajan con contratos anuales aún están blindadas; las que compran spot ya están ajustando.' },
     ],
     seo: {
-      title: 'Precio de referencia del café en noviembre de 2026 | Cafecito Boliviano',
+      title: 'Precio de referencia del café en noviembre de 2026 | Café Posdata',
       description: 'Análisis de la tercera subida mensual del precio de referencia del café arábica en Bolivia.',
       keywords: ['precio del café', 'mercado', 'Bolivia', 'arábica'],
     },
@@ -124,7 +124,7 @@ export const partA: Post[] = [
       { type: 'p', text: 'Si busca un café de Caranavi para filtro, busque lotes de altura con fermentación corta y secado largo. Para espresso, los lotes con más cuerpo y tueste medio se comportan mejor con leche.' },
     ],
     seo: {
-      title: 'Guía de origen: café de Caranavi | Cafecito Boliviano',
+      title: 'Guía de origen: café de Caranavi | Café Posdata',
       description: 'Altitud, variedades, beneficio y comercialización del café de Caranavi, La Paz.',
       keywords: ['Caranavi', 'guía de origen', 'Yungas', 'café boliviano'],
     },
@@ -161,7 +161,7 @@ export const partA: Post[] = [
       { type: 'p', text: 'La recomendación de las fincas que ya cruzaron esa línea es simple: pruebe con un quintal, no con la cosecha entera, y cata a los tres días, a los siete y a los quince.' },
     ],
     seo: {
-      title: 'Fermentaciones largas en los Yungas | Cafecito Boliviano',
+      title: 'Fermentaciones largas en los Yungas | Café Posdata',
       description: 'Qué están probando tres fincas de Sud Yungas con fermentaciones de 72 y 96 horas.',
       keywords: ['fermentación', 'Yungas', 'procesamiento', 'café'],
     },
@@ -198,7 +198,7 @@ export const partA: Post[] = [
       { type: 'p', text: 'La siguiente inversión prevista es un sistema de captura de datos de curva, que permita comparar lotes en el tiempo. El dueño estima un retorno en ocho meses por la reducción de rechazos.' },
     ],
     seo: {
-      title: 'Escalar producción en una tostaduría | Cafecito Boliviano',
+      title: 'Escalar producción en una tostaduría | Café Posdata',
       description: 'Caso de una tostaduría de Cochabamba que triplicó producción con protocolos escritos.',
       keywords: ['tostaduría', 'gestión', 'Cochabamba', 'calidad'],
     },
@@ -239,7 +239,7 @@ export const partA: Post[] = [
       { type: 'p', text: 'Taller de tueste para pequeños productores en La Paz, cupo limitado. Cata abierta de lotes de Caranavi en Cochabamba, entrada libre.' },
     ],
     seo: {
-      title: 'Resumen de noticias del café, 28 de noviembre de 2026 | Cafecito Boliviano',
+      title: 'Resumen de noticias del café, 28 de noviembre de 2026 | Café Posdata',
       description: 'Feria de Cochabamba, certificaciones orgánicas y compra directa en el resumen semanal.',
       keywords: ['resumen semanal', 'café Bolivia', 'ferias'],
     },
@@ -275,7 +275,7 @@ export const partA: Post[] = [
       { type: 'quote', text: 'Antes de comprar otro café, pruebe con otra agua. Cuesta menos y el efecto se nota en la primera taza.' },
     ],
     seo: {
-      title: 'Agua para preparar café en casa | Cafecito Boliviano',
+      title: 'Agua para preparar café en casa | Café Posdata',
       description: 'Dureza, cloro y temperatura: cómo el agua cambia el sabor del café preparado en casa.',
       keywords: ['agua', 'preparación', 'café en casa'],
     },
@@ -312,7 +312,7 @@ export const partA: Post[] = [
       { type: 'p', text: 'Recomendación práctica: un cuaderno por turno, tres números por referencia y una cata de control cada dos horas.' },
     ],
     seo: {
-      title: 'Ajustar dosis de espresso en cafeterías | Cafecito Boliviano',
+      title: 'Ajustar dosis de espresso en cafeterías | Café Posdata',
       description: 'Dosis, rendimiento y tiempo de extracción para cafeterías pequeñas en Bolivia.',
       keywords: ['espresso', 'barismo', 'extracción'],
     },
@@ -348,7 +348,7 @@ export const partA: Post[] = [
       { type: 'p', text: 'Para la tostaduría, esto tiene una consecuencia operativa: el inventario tiene que pensarse en bolsas chicas y con fecha de tueste visible, o el café pierde la carrera contra el tiempo.' },
     ],
     seo: {
-      title: 'Tendencias de consumo de café en Bolivia | Cafecito Boliviano',
+      title: 'Tendencias de consumo de café en Bolivia | Café Posdata',
       description: 'Formatos, precios y canales de compra del café por bolsa en ciudades bolivianas.',
       keywords: ['consumidor', 'tendencias', 'café por bolsa'],
     },
@@ -385,7 +385,7 @@ export const partA: Post[] = [
       { type: 'p', text: 'Cata el lote en casa con dos personas distintas, revise humedad y densidad, y tueste una muestra de prueba antes de mandar. Si el resultado no es representativo, no inscriba el lote: la ficha es pública.' },
       ],
     seo: {
-      title: 'Café Presidencial 2026: cómo se evalúa | Cafecito Boliviano',
+      title: 'Café Presidencial 2026: cómo se evalúa | Café Posdata',
       description: 'Cata ciega, puntaje y errores comunes en la inscripción al Café Presidencial.',
       keywords: ['Café Presidencial', 'cata', 'concursos'],
     },
@@ -420,7 +420,7 @@ export const partA: Post[] = [
       { type: 'p', text: 'Las cooperativas negocian contratos de volumen con entrega escalonada para evitar concentrar toda la logística en dos semanas. Es una forma de bajar el costo de transporte sin bajar la calidad.' },
     ],
     seo: {
-      title: 'Cosecha de café en el Beni | Cafecito Boliviano',
+      title: 'Cosecha de café en el Beni | Café Posdata',
       description: 'Volúmenes, logística y precios de la cosecha cafetalera en Riberalta y Guayaramerín.',
       keywords: ['Beni', 'cosecha', 'logística', 'café'],
     },
@@ -460,7 +460,7 @@ export const partA: Post[] = [
       { type: 'p', text: 'Cata abierta de lotes de Caranavi en Cochabamba y presentación de resultados del registro de fincas en La Paz.' },
     ],
     seo: {
-      title: 'Resumen de noticias del café, 21 de noviembre de 2026 | Cafecito Boliviano',
+      title: 'Resumen de noticias del café, 21 de noviembre de 2026 | Café Posdata',
       description: 'Registro de fincas, taller de tueste y exportación en el resumen semanal.',
       keywords: ['resumen semanal', 'exportación', 'café Bolivia'],
     },
@@ -496,7 +496,7 @@ export const partA: Post[] = [
       { type: 'p', text: 'Sobre el material compostable: funciona si la tostaduría ofrece un punto de devolución. Sin logística de retorno, la promesa ambiental queda en papel.' },
     ],
     seo: {
-      title: 'Empaques para tostadurías pequeñas | Cafecito Boliviano',
+      title: 'Empaques para tostadurías pequeñas | Café Posdata',
       description: 'Válvula, barrera y fecha de tueste: decisiones de empaque para tostadurías.',
       keywords: ['empaques', 'tostaduría', 'sostenibilidad'],
     },
@@ -534,7 +534,7 @@ export const partA: Post[] = [
       { type: 'quote', text: 'La constancia es el único truco del V60: el método no premia al genio, premia al que repite.' },
     ],
     seo: {
-      title: 'Cómo preparar café en V60 | Cafecito Boliviano',
+      title: 'Cómo preparar café en V60 | Café Posdata',
       description: 'Ratio, molienda, temperatura y vertidos para un V60 consistente en casa.',
       keywords: ['V60', 'métodos manuales', 'preparación'],
     },
@@ -569,7 +569,7 @@ export const partA: Post[] = [
     views: 3210,
     comments: 4,
     seo: {
-      title: 'Leche de almendra en el espresso | Cafecito Boliviano',
+      title: 'Leche de almendra en el espresso | Café Posdata',
       description: 'Cómo se comporta la leche de almendra frente a la de vaca en bebidas de espresso.',
       keywords: ['leches vegetales', 'espresso', 'barismo'],
     },

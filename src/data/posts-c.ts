@@ -30,7 +30,7 @@ export const partC: Post[] = [
       { type: 'p', text: 'Un control mensual de temperatura y humedad de la bodega cuesta poco y evita sorpresas. Si el grano va a estar más de tres meses, conviene revisarlo cada dos semanas.' },
       { type: 'quote', text: 'El café no se arruina en el tueste: se arruina en la bodega, en silencio.' },
     ],
-    seo: { title: 'Almacenamiento de café verde | Cafecito Boliviano', description: 'Humedad, apilamiento y rotación para conservar café verde en bodega.', keywords: ['almacenamiento', 'café verde', 'bodega'] },
+    seo: { title: 'Almacenamiento de café verde | Café Posdata', description: 'Humedad, apilamiento y rotación para conservar café verde en bodega.', keywords: ['almacenamiento', 'café verde', 'bodega'] },
   },
   {
     id: 'p34',
@@ -61,7 +61,7 @@ export const partC: Post[] = [
       { type: 'p', text: 'Separar las variables permite concesiones sin regalar el precio. Un adelanto del 30% a cambio de exclusividad de volumen suele convenir más que subir dos céntimos por quintal.' },
       { type: 'quote', text: 'El mejor precio es el que ambas partes pueden repetir el año que viene.' },
     ],
-    seo: { title: 'Cómo negociar la compra de café verde | Cafecito Boliviano', description: 'Calidad, volumen, plazo y logística en la negociación de café verde.', keywords: ['compra', 'café verde', 'negociación'] },
+    seo: { title: 'Cómo negociar la compra de café verde | Café Posdata', description: 'Calidad, volumen, plazo y logística en la negociación de café verde.', keywords: ['compra', 'café verde', 'negociación'] },
   },
   {
     id: 'p35',
@@ -92,7 +92,7 @@ export const partC: Post[] = [
       { type: 'p', text: 'El precio diferencial existe, pero no es automático: depende del contrato. Antes de certificar conviene tener un comprador que pague la diferencia, no la esperanza de encontrarlo después.' },
       { type: 'p', text: 'Para cooperativas pequeñas, la vía más común es certificarse en grupo y compartir el costo de auditoría entre socios.' },
     ],
-    seo: { title: 'Certificación orgánica del café en Bolivia | Cafecito Boliviano', description: 'Costos, transición y precio diferencial de la certificación orgánica.', keywords: ['orgánico', 'comercio justo', 'certificación'] },
+    seo: { title: 'Certificación orgánica del café en Bolivia | Café Posdata', description: 'Costos, transición y precio diferencial de la certificación orgánica.', keywords: ['orgánico', 'comercio justo', 'certificación'] },
   },
   {
     id: 'p36',
@@ -124,7 +124,7 @@ export const partC: Post[] = [
       { type: 'quote', text: 'En casa el tueste se juzga por el segundo chasquido, no por el color.' },
       { type: 'p', text: 'Para filtro conviene parar entre el primer chasquido y el inicio del segundo. Después se pierde la acidez que hace interesante al café de origen.' },
     ],
-    seo: { title: 'Cómo tostar café en casa con una sartén | Cafecito Boliviano', description: 'Método paso a paso para tostar café en sartén sin equipo especial.', keywords: ['tostado casero', 'sartén', 'café en casa'] },
+    seo: { title: 'Cómo tostar café en casa con una sartén | Café Posdata', description: 'Método paso a paso para tostar café en sartén sin equipo especial.', keywords: ['tostado casero', 'sartén', 'café en casa'] },
   },
   {
     id: 'p37',
@@ -159,7 +159,7 @@ export const partC: Post[] = [
       ] },
       { type: 'p', text: 'La consecuencia práctica: el cliente pide información y la tostaduría que la tiene la usa como argumento de venta.' },
     ],
-    seo: { title: 'Tendencias de tueste para 2027 | Cafecito Boliviano', description: 'Perfiles claros, datos de curva y mezclas cortas en el tueste de 2027.', keywords: ['tueste', 'tendencias'] },
+    seo: { title: 'Tendencias de tueste para 2027 | Café Posdata', description: 'Perfiles claros, datos de curva y mezclas cortas en el tueste de 2027.', keywords: ['tueste', 'tendencias'] },
   },
   {
     id: 'p38',
@@ -186,7 +186,7 @@ export const partC: Post[] = [
       { type: 'p', text: 'Si el cliente pregunta, basta con una frase concreta: origen, proceso y método. La ficha completa se ofrece, no se impone.' },
       { type: 'quote', text: 'La constancia es el servicio que nadie pide y todos notan cuando falta.' },
     ],
-    seo: { title: 'Qué esperan los clientes de un barista | Cafecito Boliviano', description: 'Velocidad, comunicación y constancia en la atención de cafetería.', keywords: ['barismo', 'servicio', 'cafetería'] },
+    seo: { title: 'Qué esperan los clientes de un barista | Café Posdata', description: 'Velocidad, comunicación y constancia en la atención de cafetería.', keywords: ['barismo', 'servicio', 'cafetería'] },
   },
   {
     id: 'p39',
@@ -215,7 +215,7 @@ export const partC: Post[] = [
       ] },
       { type: 'p', text: 'Los organizadores pueden pedir la inclusión de su actividad en la página de contacto. La publicación es gratuita para eventos del sector.' },
     ],
-    seo: { title: 'Agenda de eventos del café en Bolivia | Cafecito Boliviano', description: 'Ferias, concursos y cursos del sector café en los próximos meses.', keywords: ['agenda', 'eventos', 'ferias'] },
+    seo: { title: 'Agenda de eventos del café en Bolivia | Café Posdata', description: 'Ferias, concursos y cursos del sector café en los próximos meses.', keywords: ['agenda', 'eventos', 'ferias'] },
   },
   {
     id: 'p40',
@@ -247,6 +247,6 @@ export const partC: Post[] = [
       { type: 'p', text: 'La jarra de servir, el termómetro de sonda y la cuchara dosificadora mejoran la experiencia, pero no salvan una molienda mala.' },
       { type: 'p', text: 'Orden de inversión sugerido: molino, báscula, filtro y agua. Después sí conviene gastar en accesorios.' },
     ],
-    seo: { title: 'Qué comprar para preparar café en casa | Cafecito Boliviano', description: 'Báscula, molino, agua y temporizador: la lista esencial de equipo para casa.', keywords: ['equipo para casa', 'molino', 'báscula'] },
+    seo: { title: 'Qué comprar para preparar café en casa | Café Posdata', description: 'Báscula, molino, agua y temporizador: la lista esencial de equipo para casa.', keywords: ['equipo para casa', 'molino', 'báscula'] },
   },
 ];

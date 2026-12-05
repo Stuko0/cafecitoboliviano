@@ -52,7 +52,7 @@ export default function CategoriesView() {
         slug: 'categoria-nueva',
         description: '',
         group: 'industria',
-        color: '#071c39',
+        color: '#101020',
       })}
       formFromRow={(row) => ({ name: row.name, slug: row.slug, description: row.description, group: row.group, color: row.color })}
       rowFromForm={(form, existing) => ({
@@ -61,7 +61,7 @@ export default function CategoriesView() {
         slug: String(form.slug ?? ''),
         description: String(form.description ?? ''),
         group: form.group as Category['group'],
-        color: String(form.color ?? '#071c39'),
+        color: String(form.color ?? '#101020'),
       })}
       sort={(a, b) => a.name.localeCompare(b.name, 'es')}
       rowActions={(row, api) => (

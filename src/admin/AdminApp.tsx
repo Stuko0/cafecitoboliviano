@@ -292,9 +292,9 @@ function SidebarNav({
   return (
     <aside className={open ? 'adm-sidebar is-open' : 'adm-sidebar'}>
       <div className="adm-brand">
-        <Avatar name="Cafecito Boliviano" size={34} />
+        <Avatar name="Café Posdata" size={34} />
         <div className="adm-brand-text">
-          <strong>Cafecito Boliviano</strong>
+          <strong>Café Posdata</strong>
           <span>Administración</span>
         </div>
       </div>

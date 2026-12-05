@@ -14,11 +14,11 @@ function hash(s: string): number {
 
 export default function Cover({ seed, alt = '' }: Props) {
   const h = hash(seed);
-  const palettes: [string, string, string][] = [
-    ['#071c39', '#12294a', '#cdbfe3'],
-    ['#1f3d2b', '#2f6f4e', '#e8e2d4'],
-    ['#3a2a1c', '#8a5a2b', '#f2e7d8'],
-    ['#284059', '#4c80a9', '#fdd835'],
+  const palettes = [
+    ['#101020', '#242434', '#db9457'],
+    ['#19110b', '#3a3a3b', '#bc9475'],
+    ['#242434', '#505055', '#db9457'],
+    ['#101020', '#db9457', '#f6f6f7'],
   ];
   const [bg, mid, accent] = palettes[h % 4];
   const variant = h % 4;

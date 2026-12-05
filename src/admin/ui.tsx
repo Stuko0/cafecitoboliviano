@@ -181,7 +181,7 @@ export function Avatar({ name, size = 32 }: { name: string; size?: number }) {
       aria-label={name}
       style={{ borderRadius: '50%', flex: '0 0 auto' }}
     >
-      <circle cx="20" cy="20" r="20" fill="#071c39" />
+      <circle cx="20" cy="20" r="20" fill="#101020" />
       <text
         x="20"
         y="20"
@@ -639,8 +639,8 @@ function smoothPath(points: { x: number; y: number }[]): string {
 export function AreaChart({
   points,
   height = 220,
-  color = '#071c39',
-  fill = 'rgba(7, 28, 57, 0.10)',
+  color = '#101020',
+  fill = 'rgba(16, 16, 32, 0.10)',
   formatValue = (v: number) => v.toLocaleString('es-BO'),
 }: {
   points: ChartPoint[];
@@ -741,7 +741,7 @@ export function AreaChart({
 export function BarChart({
   data,
   height = 220,
-  color = '#071c39',
+  color = '#101020',
   formatValue = (v: number) => v.toLocaleString('es-BO'),
 }: {
   data: ChartPoint[];

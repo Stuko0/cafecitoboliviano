@@ -83,7 +83,7 @@ export function initialData(): AdminData {
     advertisers: [...advertisers],
     contactMessages: [...contactMessages],
     settings: { ...settings },
-    appearance: { density: 'comoda', accent: '#071c39', showCovers: true },
+    appearance: { density: 'comoda', accent: '#101020', showCovers: true },
   };
 }
 

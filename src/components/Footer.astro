@@ -30,15 +30,18 @@ const legal = [
   <div class="footer-main">
     <div class="container footer-grid">
       <div>
-        <span class="footer-brand">Cafecito Boliviano<span>De la finca a la taza</span></span>
-        <p class="text-meta" style="color:#b9c5d8;font-size:14.5px;">
+        <a class="footer-brand" href="/" aria-label="Café Posdata, página de inicio">
+          <img src="/marca/logo-inverso.png" alt="Café Posdata" width="240" height="69" />
+        </a>
+        <span class="footer-tag">De la finca a la taza</span>
+        <p class="text-meta" style="color:#b9b9bc;font-size:14.5px;">
           Publicación diaria de café en Bolivia. {settings.address}.
         </p>
         <div class="share-bar" style="margin-top:16px;">
-          <a href="https://instagram.com/cafecitoboliviano" aria-label="Instagram"><Icon name="instagram" /></a>
-          <a href="https://facebook.com/cafecitoboliviano" aria-label="Facebook"><Icon name="facebook" /></a>
-          <a href="https://linkedin.com/company/cafecitoboliviano" aria-label="LinkedIn"><Icon name="linkedin" /></a>
-          <a href="https://x.com/cafecitoboliviano" aria-label="X"><Icon name="x" /></a>
+          <a href="https://www.instagram.com/posdatacafebolivia" aria-label="Instagram"><Icon name="instagram" /></a>
+          <a href="https://www.facebook.com/PosdataCafeBO" aria-label="Facebook"><Icon name="facebook" /></a>
+          <a href="https://www.tiktok.com/@cafe.posdata.bo" aria-label="TikTok"><Icon name="tiktok" /></a>
+          <a href="https://x.com/posdatacafebo" aria-label="X"><Icon name="x" /></a>
         </div>
       </div>
       <div>
@@ -74,7 +77,7 @@ const legal = [
   </div>
 
   <div class="container footer-bottom">
-    <span>© {year} Cafecito Boliviano. Sitio de demostración con contenido simulado.</span>
+    <span>© {year} Café Posdata. Sitio de demostración con contenido simulado.</span>
     <div class="footer-bottom__links">
       {legal.map((l) => <a href={l.href}>{l.label}</a>)}
       <a href="/admin/">Administración</a>

@@ -54,7 +54,7 @@ export default function EventsView() {
         date: new Date().toISOString().slice(0, 10),
         location: 'Cochabamba',
         type: 'Cata',
-        organizer: 'Cafecito Boliviano',
+        organizer: 'Café Posdata',
         status: 'Borrador',
         description: '',
         price: 'Entrada libre',

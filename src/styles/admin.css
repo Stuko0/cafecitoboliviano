@@ -1,6 +1,6 @@
 /* ==========================================================================
-   Cafecito Boliviano: tema claro del panel de administración
-   Fondo #f6f7f9, barra lateral blanca con acento navy #071c39.
+   Café Posdata: tema claro del panel de administración
+   Fondo #f6f7f9, barra lateral blanca con acento navy #101020.
    ========================================================================== */
 
 .admin-body {
@@ -17,7 +17,7 @@
 .admin-body h3,
 .admin-body h4 {
   font-family: 'Montserrat', 'Inter', sans-serif;
-  color: #071c39;
+  color: #101020;
   letter-spacing: 0.01em;
 }
 
@@ -34,8 +34,8 @@
   place-items: center;
   padding: 32px 20px;
   background:
-    radial-gradient(circle at 15% 10%, rgba(7, 28, 57, 0.08), transparent 45%),
-    radial-gradient(circle at 85% 90%, rgba(7, 28, 57, 0.06), transparent 40%),
+    radial-gradient(circle at 15% 10%, rgba(16, 16, 32, 0.08), transparent 45%),
+    radial-gradient(circle at 85% 90%, rgba(16, 16, 32, 0.06), transparent 40%),
     #f6f7f9;
 }
 
@@ -45,7 +45,7 @@
   background: #ffffff;
   border: 1px solid #e5e7eb;
   border-radius: 14px;
-  box-shadow: 0 12px 32px rgba(7, 28, 57, 0.08);
+  box-shadow: 0 12px 32px rgba(16, 16, 32, 0.08);
   padding: 32px 28px;
 }
 
@@ -60,7 +60,7 @@
   display: block;
   font-family: 'Montserrat', 'Inter', sans-serif;
   font-size: 16px;
-  color: #071c39;
+  color: #101020;
 }
 
 .adm-login-mark span {
@@ -121,7 +121,7 @@
   display: block;
   font-family: 'Montserrat', 'Inter', sans-serif;
   font-size: 14px;
-  color: #071c39;
+  color: #101020;
 }
 
 .adm-brand-text span {
@@ -166,11 +166,11 @@
 
 .adm-nav-link:hover {
   background: #f3f4f6;
-  color: #071c39;
+  color: #101020;
 }
 
 .adm-nav-link.is-active {
-  background: #071c39;
+  background: #101020;
   color: #ffffff;
   font-weight: 600;
 }
@@ -229,14 +229,14 @@
   border-radius: 8px;
   padding: 7px;
   cursor: pointer;
-  color: #071c39;
+  color: #101020;
 }
 
 .adm-site-name {
   font-family: 'Montserrat', 'Inter', sans-serif;
   font-weight: 700;
   font-size: 14.5px;
-  color: #071c39;
+  color: #101020;
   white-space: nowrap;
 }
 
@@ -274,7 +274,7 @@
 
 .adm-search input:focus {
   outline: none;
-  border-color: #071c39;
+  border-color: #101020;
   background: #ffffff;
 }
 
@@ -297,7 +297,7 @@
 }
 
 .adm-user-btn:hover {
-  border-color: #071c39;
+  border-color: #101020;
 }
 
 .adm-user-menu {
@@ -308,7 +308,7 @@
   background: #ffffff;
   border: 1px solid #e5e7eb;
   border-radius: 12px;
-  box-shadow: 0 14px 30px rgba(7, 28, 57, 0.14);
+  box-shadow: 0 14px 30px rgba(16, 16, 32, 0.14);
   padding: 8px;
   z-index: 40;
 }
@@ -322,7 +322,7 @@
 .adm-user-menu-head strong {
   display: block;
   font-size: 13.5px;
-  color: #071c39;
+  color: #101020;
 }
 
 .adm-user-menu-head span {
@@ -350,7 +350,7 @@
 
 .adm-menu-item:hover {
   background: #f3f4f6;
-  color: #071c39;
+  color: #101020;
 }
 
 /* ---------------------------------------------------------------- contenido */
@@ -473,14 +473,14 @@
   height: 32px;
   border-radius: 9px;
   background: #eef1f5;
-  color: #071c39;
+  color: #101020;
 }
 
 .adm-stat-value {
   font-family: 'Montserrat', 'Inter', sans-serif;
   font-size: 28px;
   font-weight: 700;
-  color: #071c39;
+  color: #101020;
   line-height: 1.1;
 }
 
@@ -512,7 +512,7 @@
   font-size: 13.5px;
   font-weight: 600;
   cursor: pointer;
-  background: #071c39;
+  background: #101020;
   color: #ffffff;
   transition: background 0.15s ease, border-color 0.15s ease, color 0.15s ease;
   text-decoration: none;
@@ -520,7 +520,7 @@
 }
 
 .adm-btn:hover {
-  background: #12294a;
+  background: #181828;
   color: #ffffff;
 }
 
@@ -537,7 +537,7 @@
 
 .adm-btn-ghost:hover {
   background: #f3f4f6;
-  color: #071c39;
+  color: #101020;
 }
 
 .adm-btn-danger {
@@ -559,7 +559,7 @@
 
 .adm-btn-quiet:hover {
   background: #f3f4f6;
-  color: #071c39;
+  color: #101020;
 }
 
 .adm-btn-sm {
@@ -617,8 +617,8 @@
 .adm-select:focus,
 .adm-textarea:focus {
   outline: none;
-  border-color: #071c39;
-  box-shadow: 0 0 0 3px rgba(7, 28, 57, 0.08);
+  border-color: #101020;
+  box-shadow: 0 0 0 3px rgba(16, 16, 32, 0.08);
 }
 
 .adm-form-grid {
@@ -637,7 +637,7 @@
 }
 
 .adm-check input {
-  accent-color: #071c39;
+  accent-color: #101020;
   width: 15px;
   height: 15px;
 }
@@ -662,12 +662,12 @@
 }
 
 .adm-chip:hover {
-  border-color: #071c39;
+  border-color: #101020;
 }
 
 .adm-chip.is-on {
-  background: #071c39;
-  border-color: #071c39;
+  background: #101020;
+  border-color: #101020;
   color: #ffffff;
 }
 
@@ -723,7 +723,7 @@
 .adm-cell-title {
   display: block;
   font-weight: 600;
-  color: #071c39;
+  color: #101020;
 }
 
 .adm-cell-sub {
@@ -754,7 +754,7 @@
 }
 
 .adm-sort:hover {
-  color: #071c39;
+  color: #101020;
 }
 
 /* ---------------------------------------------------------------- insignias */
@@ -786,7 +786,7 @@
 
 .adm-badge-info {
   background: #e8eef7;
-  color: #284059;
+  color: #242434;
   border-color: #ccd9ec;
 }
 
@@ -870,12 +870,12 @@
 }
 
 .adm-tab:hover {
-  color: #071c39;
+  color: #101020;
 }
 
 .adm-tab.is-active {
-  color: #071c39;
-  border-bottom-color: #071c39;
+  color: #101020;
+  border-bottom-color: #101020;
 }
 
 .adm-tab-count {
@@ -887,7 +887,7 @@
 }
 
 .adm-tab.is-active .adm-tab-count {
-  background: #071c39;
+  background: #101020;
   color: #ffffff;
 }
 
@@ -926,13 +926,13 @@
 }
 
 .adm-page-btn:hover:not(:disabled) {
-  border-color: #071c39;
-  color: #071c39;
+  border-color: #101020;
+  color: #101020;
 }
 
 .adm-page-btn.is-current {
-  background: #071c39;
-  border-color: #071c39;
+  background: #101020;
+  border-color: #101020;
   color: #ffffff;
   font-weight: 600;
 }
@@ -960,7 +960,7 @@
   margin: 0 auto 12px;
   border-radius: 12px;
   background: #eef1f5;
-  color: #071c39;
+  color: #101020;
 }
 
 .adm-empty h3 {
@@ -980,7 +980,7 @@
 .adm-modal-overlay {
   position: fixed;
   inset: 0;
-  background: rgba(7, 28, 57, 0.42);
+  background: rgba(16, 16, 32, 0.42);
   display: grid;
   place-items: center;
   padding: 20px;
@@ -992,7 +992,7 @@
   max-width: 440px;
   background: #ffffff;
   border-radius: 14px;
-  box-shadow: 0 24px 60px rgba(7, 28, 57, 0.28);
+  box-shadow: 0 24px 60px rgba(16, 16, 32, 0.28);
   padding: 22px;
 }
 
@@ -1033,10 +1033,10 @@
   max-width: 360px;
   padding: 11px 14px;
   border-radius: 10px;
-  background: #071c39;
+  background: #101020;
   color: #ffffff;
   font-size: 13.5px;
-  box-shadow: 0 14px 30px rgba(7, 28, 57, 0.28);
+  box-shadow: 0 14px 30px rgba(16, 16, 32, 0.28);
   animation: adm-toast-in 0.18s ease;
 }
 
@@ -1045,7 +1045,7 @@
 }
 
 .adm-toast.is-info {
-  background: #284059;
+  background: #242434;
 }
 
 .adm-toast button {
@@ -1132,7 +1132,7 @@
 .adm-donut-legend-value {
   font-variant-numeric: tabular-nums;
   font-weight: 600;
-  color: #071c39;
+  color: #101020;
 }
 
 /* ---------------------------------------------------------------- listas del panel */
@@ -1167,7 +1167,7 @@
 .adm-list-title {
   font-size: 13.5px;
   font-weight: 600;
-  color: #071c39;
+  color: #101020;
 }
 
 .adm-list-meta {
@@ -1206,8 +1206,8 @@
 }
 
 .adm-quick-link:hover {
-  border-color: #071c39;
-  color: #071c39;
+  border-color: #101020;
+  color: #101020;
   background: #ffffff;
 }
 
@@ -1217,7 +1217,7 @@
   width: 30px;
   height: 30px;
   border-radius: 8px;
-  background: #071c39;
+  background: #101020;
   color: #ffffff;
   flex: 0 0 auto;
 }
@@ -1285,8 +1285,8 @@
 }
 
 .adm-block-tool:hover:not(:disabled) {
-  border-color: #071c39;
-  color: #071c39;
+  border-color: #101020;
+  color: #101020;
 }
 
 .adm-block-tool:disabled {
@@ -1341,7 +1341,7 @@
 }
 
 .adm-media-item.is-on {
-  border-color: #071c39;
+  border-color: #101020;
 }
 
 .adm-media-item figcaption {
@@ -1384,7 +1384,7 @@
 }
 
 .adm-reading strong {
-  color: #071c39;
+  color: #101020;
   font-variant-numeric: tabular-nums;
 }
 
@@ -1415,12 +1415,12 @@
 }
 
 .adm-status-opt:hover {
-  border-color: #071c39;
+  border-color: #101020;
 }
 
 .adm-status-opt.is-on {
-  background: #071c39;
-  border-color: #071c39;
+  background: #101020;
+  border-color: #101020;
   color: #ffffff;
 }
 
@@ -1441,7 +1441,7 @@
   height: 54px;
   margin: 0 auto 16px;
   border-radius: 14px;
-  background: #071c39;
+  background: #101020;
   color: #ffffff;
 }
 
@@ -1464,7 +1464,7 @@
   background: #f0f1f3;
   border-radius: 6px;
   padding: 4px 9px;
-  color: #284059;
+  color: #242434;
 }
 
 /* ---------------------------------------------------------------- responsive */
@@ -1492,7 +1492,7 @@
     z-index: 60;
     transform: translateX(-100%);
     transition: transform 0.2s ease;
-    box-shadow: 0 0 40px rgba(7, 28, 57, 0.2);
+    box-shadow: 0 0 40px rgba(16, 16, 32, 0.2);
   }
 
   .adm-sidebar.is-open {
@@ -1502,7 +1502,7 @@
   .adm-scrim {
     position: fixed;
     inset: 0;
-    background: rgba(7, 28, 57, 0.38);
+    background: rgba(16, 16, 32, 0.38);
     z-index: 50;
   }
 
@@ -1575,15 +1575,15 @@
 }
 
 .adm-status-opt.is-active {
-  background: #071c39;
-  border-color: #071c39;
+  background: #101020;
+  border-color: #101020;
   color: #fff;
   font-weight: 600;
 }
 
 .adm-chip.is-active {
-  background: #071c39;
-  border-color: #071c39;
+  background: #101020;
+  border-color: #101020;
   color: #fff;
 }
 

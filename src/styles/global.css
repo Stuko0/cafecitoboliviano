@@ -1,33 +1,33 @@
 /* ==========================================================================
-   Cafecito Boliviano: sistema de diseño público
+   Café Posdata: sistema de diseño público
    Réplica de la arquitectura visual de Perfect Daily Grind con tokens propios.
    ========================================================================== */
 
 :root {
-  --navy: #071c39;
-  --navy-2: #284059;
-  --navy-3: #0d1c37;
-  --navy-4: #12294a;
+  --navy: #101020;
+  --navy-2: #242434;
+  --navy-3: #101020;
+  --navy-4: #181828;
   --ink: #262626;
   --body: #3a3a3a;
-  --meta: #6b6b6b;
-  --rule: #eaecef;
+  --meta: #6a6a6b;
+  --rule: #e6e6ea;
   --rule-strong: #000000;
-  --lav: #cdbfe3;
-  --accent: #fdd835;
+  --lav: #b9b9bc;
+  --accent: #db9457;
   --paper: #ffffff;
-  --paper-2: #f7f7f5;
-  --paper-3: #f1f1ef;
+  --paper-2: #f8f8f9;
+  --paper-3: #f6f6f7;
   --green: #1f7a4d;
   --red: #b3261e;
   --amber: #9a6700;
   --maxw: 1240px;
   --sidebar: 320px;
   --gap: 30px;
-  --font-body: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
-  --font-display: 'Raleway', 'Inter', sans-serif;
-  --font-ui: 'Montserrat', 'Inter', sans-serif;
-  --shadow: 0 1px 2px rgba(7, 28, 57, 0.06), 0 6px 18px rgba(7, 28, 57, 0.06);
+  --font-body: 'Raleway', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --font-display: 'Playfair Display', Georgia, serif;
+  --font-ui: 'Raleway', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  --shadow: 0 1px 2px rgba(16, 16, 32, 0.06), 0 6px 18px rgba(16, 16, 32, 0.06);
 }
 
 *,
@@ -900,7 +900,7 @@ p { margin: 0 0 18px; }
   content: '';
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(7, 28, 57, 0.15) 0%, rgba(7, 28, 57, 0.82) 100%);
+  background: linear-gradient(180deg, rgba(16, 16, 32, 0.15) 0%, rgba(16, 16, 32, 0.82) 100%);
 }
 
 /* ---------------------------------------------------------------- barra lateral */
@@ -1682,7 +1682,7 @@ p { margin: 0 0 18px; }
 
 .site-footer {
   background: var(--navy-3);
-  color: #b9c5d8;
+  color: #b9b9bc;
   margin-top: 40px;
 }
 
@@ -1755,7 +1755,7 @@ p { margin: 0 0 18px; }
 }
 
 .footer-grid a {
-  color: #b9c5d8;
+  color: #b9b9bc;
   font-size: 14.5px;
 }
 
@@ -1795,7 +1795,7 @@ p { margin: 0 0 18px; }
 }
 
 .footer-bottom a {
-  color: #b9c5d8;
+  color: #b9b9bc;
 }
 
 .footer-bottom__links {
@@ -1809,7 +1809,7 @@ p { margin: 0 0 18px; }
 .popup {
   position: fixed;
   inset: 0;
-  background: rgba(7, 28, 57, 0.62);
+  background: rgba(16, 16, 32, 0.62);
   display: none;
   align-items: center;
   justify-content: center;
@@ -2122,4 +2122,34 @@ p { margin: 0 0 18px; }
   .ad-slot--mid {
     height: 90px;
   }
+}
+
+
+/* ---------------------------------------------------------------- marca Posdata */
+
+.masthead__brand a img {
+  display: block;
+  width: clamp(200px, 32vw, 400px);
+  height: auto;
+  margin: 0 auto;
+}
+
+.footer-brand {
+  display: inline-block;
+  margin-bottom: 6px;
+}
+
+.footer-brand img {
+  width: 220px;
+  height: auto;
+}
+
+.footer-tag {
+  display: block;
+  font-family: var(--font-ui);
+  font-size: 11px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: #b9b9bc;
+  margin-bottom: 14px;
 }

@@ -13,7 +13,7 @@ const initials = name
   .toUpperCase();
 let h = 0;
 for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360;
-const bg = ['#071c39', '#284059', '#1f3d2b', '#3a2a1c'][h % 4];
+const bg = ['#101020', '#242434', '#19110b', '#db9457'][h % 4];
 ---
 
 <svg
@@ -25,7 +25,7 @@ const bg = ['#071c39', '#284059', '#1f3d2b', '#3a2a1c'][h % 4];
   class="avatar-svg"
 >
   <circle cx="50" cy="50" r="50" fill={bg} />
-  <circle cx="50" cy="50" r="44" fill="none" stroke="#cdbfe3" strokeWidth="1.5" opacity="0.7" />
+  <circle cx="50" cy="50" r="44" fill="none" stroke="#b9b9bc" strokeWidth="1.5" opacity="0.7" />
   <text
     x="50"
     y="50"

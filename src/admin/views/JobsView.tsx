@@ -68,7 +68,7 @@ export default function JobsView() {
         status: 'Borrador',
         plan: 'Oro',
         description: '',
-        applyEmail: 'empleos@cafecitoboliviano.bo',
+        applyEmail: 'empleos@cafeboliviano.com',
         views: 0,
       })}
       formFromRow={(row) => ({ ...row })}

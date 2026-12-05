@@ -23,7 +23,7 @@ export default function DashboardView() {
   const devicePoints = deviceSplit.map((d) => ({
     label: d.label,
     value: d.value,
-    color: d.label === 'Móvil' ? '#071c39' : d.label === 'Escritorio' ? '#284059' : '#cdbfe3',
+    color: d.label === 'Móvil' ? '#101020' : d.label === 'Escritorio' ? '#242434' : '#db9457',
   }));
   const sourcePoints = trafficSources.map((s) => ({ label: s.label, value: s.value }));
 

@@ -1,12 +1,12 @@
 import type { SiteSettings } from './types';
 
 export const settings: SiteSettings = {
-  name: 'Cafecito Boliviano',
+  name: 'Café Posdata',
   tagline: 'Noticias de café de Bolivia, de la finca a la taza',
   domain: 'cafecitoboliviano.stuko.dev',
-  editorEmail: 'editorial@cafecitoboliviano.bo',
-  sponsorEmail: 'patrocinio@cafecitoboliviano.bo',
-  jobsEmail: 'empleos@cafecitoboliviano.bo',
+  editorEmail: 'editorial@cafeboliviano.com',
+  sponsorEmail: 'patrocinio@cafeboliviano.com',
+  jobsEmail: 'empleos@cafeboliviano.com',
   address: 'Cochabamba, Bolivia',
   instagram: 'cafecitoboliviano',
   facebook: 'cafecitoboliviano',

@@ -1,4 +1,4 @@
-# Especificación de la réplica Cafecito Boliviano
+# Especificación de la réplica Café Posdata
 
 Sitio estático (Astro 7.4.1 + React 19, islas) que replica la arquitectura de Perfect Daily Grind
 enfocada en Bolivia. Todo el contenido es simulado. No hay backend: los formularios simulan su

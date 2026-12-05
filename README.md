@@ -1,4 +1,4 @@
-# Cafecito Boliviano
+# Café Posdata
 
 Réplica de arquitectura de Perfect Daily Grind enfocada en Bolivia. Sitio estático
 con Astro e islas de React, publicado en GitHub Pages bajo `cafecitoboliviano.stuko.dev`.

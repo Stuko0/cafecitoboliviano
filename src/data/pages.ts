@@ -4,12 +4,12 @@ export const pages: Page[] = [
   {
     id: 'pg1',
     slug: 'nosotros',
-    title: 'Acerca de Cafecito Boliviano',
+    title: 'Acerca de Café Posdata',
     deck: 'Publicación diaria de café en Bolivia: caficultura, tostado, cafeterías, mercado y consumo, con fuentes verificables.',
     updated: '2026-11-20',
     status: 'publicado',
     body: [
-      { type: 'p', text: 'Cafecito Boliviano es una publicación digital de noticias de café en Bolivia. Cubre la cadena completa, desde la finca hasta la taza: caficultura, procesamiento, tostado, comercialización, cafeterías, baristas, mercado y consumo.' },
+      { type: 'p', text: 'Café Posdata es una publicación digital de noticias de café en Bolivia. Cubre la cadena completa, desde la finca hasta la taza: caficultura, procesamiento, tostado, comercialización, cafeterías, baristas, mercado y consumo.' },
       { type: 'p', text: 'El objetivo es simple: que quien trabaja en el café en el país tenga un lugar donde leer, en español y con datos, qué está pasando en el sector y qué se puede hacer al respecto.' },
       { type: 'h2', text: 'Cómo trabajamos' },
       { type: 'list', items: [
@@ -23,7 +23,7 @@ export const pages: Page[] = [
       { type: 'h2', text: 'Equipo' },
       { type: 'p', text: 'Un equipo pequeño de periodistas, corresponsales y colaboradores del sector. Cada artículo lleva el nombre de quien lo escribió y una biografía disponible en su página de autor.' },
     ],
-    seo: { title: 'Acerca de nosotros | Cafecito Boliviano', description: 'Quiénes somos y cómo trabajamos en Cafecito Boliviano.', keywords: ['acerca de', 'publicación', 'café Bolivia'] },
+    seo: { title: 'Acerca de nosotros | Café Posdata', description: 'Quiénes somos y cómo trabajamos en Café Posdata.', keywords: ['acerca de', 'publicación', 'café Bolivia'] },
   },
   {
     id: 'pg2',
@@ -33,7 +33,7 @@ export const pages: Page[] = [
     updated: '2026-11-18',
     status: 'publicado',
     body: [
-      { type: 'p', text: 'Esta política define cómo se produce, corrige y financia el contenido de Cafecito Boliviano.' },
+      { type: 'p', text: 'Esta política define cómo se produce, corrige y financia el contenido de Café Posdata.' },
       { type: 'h2', text: 'Precisión' },
       { type: 'p', text: 'Toda cifra, fecha o cita se verifica con una fuente antes de publicar. Si la fuente no está disponible, se dice de forma explícita en el texto en lugar de rellenar el hueco.' },
       { type: 'h2', text: 'Utilidad' },
@@ -51,7 +51,7 @@ export const pages: Page[] = [
       { type: 'h2', text: 'Buenas prácticas' },
       { type: 'p', text: 'No se publican rumores sin confirmación, no se usan imágenes sin derechos y no se acepta viajes ni regalos de los sujetos cubiertos.' },
     ],
-    seo: { title: 'Valores y política editorial | Cafecito Boliviano', description: 'Precisión, correcciones, patrocinios y buenas prácticas editoriales.', keywords: ['política editorial', 'valores'] },
+    seo: { title: 'Valores y política editorial | Café Posdata', description: 'Precisión, correcciones, patrocinios y buenas prácticas editoriales.', keywords: ['política editorial', 'valores'] },
   },
   {
     id: 'pg3',
@@ -61,7 +61,7 @@ export const pages: Page[] = [
     updated: '2026-11-10',
     status: 'publicado',
     body: [
-      { type: 'p', text: 'Cafecito Boliviano busca corresponsales que vivan en zonas productoras y que conozcan el terreno: fincas, cooperativas, acopio, tostadurías y cafeterías.' },
+      { type: 'p', text: 'Café Posdata busca corresponsales que vivan en zonas productoras y que conozcan el terreno: fincas, cooperativas, acopio, tostadurías y cafeterías.' },
       { type: 'h2', text: 'Qué buscamos' },
       { type: 'list', items: [
         'Reportajes y notas con fuente propia desde las zonas productoras.',
@@ -71,9 +71,9 @@ export const pages: Page[] = [
       { type: 'h2', text: 'Cómo enviar una propuesta' },
       { type: 'p', text: 'Escriba a la redacción con una idea, la fuente con la que la respaldaría y un plazo estimado. No hace falta enviar el texto completo: basta con el enfoque y las fuentes previstas.' },
       { type: 'h2', text: 'Contacto' },
-      { type: 'p', text: 'Redacción: editorial@cafecitoboliviano.bo' },
+      { type: 'p', text: 'Redacción: editorial@cafeboliviano.com' },
     ],
-    seo: { title: 'Escriba para nosotros | Cafecito Boliviano', description: 'Programa de corresponsales y colaboración con Cafecito Boliviano.', keywords: ['colaboradores', 'corresponsales'] },
+    seo: { title: 'Escriba para nosotros | Café Posdata', description: 'Programa de corresponsales y colaboración con Café Posdata.', keywords: ['colaboradores', 'corresponsales'] },
   },
   {
     id: 'pg4',
@@ -86,14 +86,14 @@ export const pages: Page[] = [
       { type: 'p', text: 'Use el formulario de esta página o escriba directamente al correo que corresponda. La redacción responde en un plazo de dos días hábiles.' },
       { type: 'h2', text: 'Correos directos' },
       { type: 'list', items: [
-        'Redacción y notas: editorial@cafecitoboliviano.bo',
-        'Publicidad y patrocinios: patrocinio@cafecitoboliviano.bo',
-        'Bolsa de trabajo: empleos@cafecitoboliviano.bo',
+        'Redacción y notas: editorial@cafeboliviano.com',
+        'Publicidad y patrocinios: patrocinio@cafeboliviano.com',
+        'Bolsa de trabajo: empleos@cafeboliviano.com',
       ] },
       { type: 'h2', text: 'Horario' },
       { type: 'p', text: 'Lunes a viernes, de 8:30 a 18:00 (hora de Bolivia). Para urgencias de cobertura, use el correo de redacción con el asunto URGENTE.' },
     ],
-    seo: { title: 'Contacto | Cafecito Boliviano', description: 'Canales de contacto de la redacción y del equipo comercial.', keywords: ['contacto'] },
+    seo: { title: 'Contacto | Café Posdata', description: 'Canales de contacto de la redacción y del equipo comercial.', keywords: ['contacto'] },
   },
   {
     id: 'pg5',
@@ -103,7 +103,7 @@ export const pages: Page[] = [
     updated: '2026-11-25',
     status: 'publicado',
     body: [
-      { type: 'p', text: 'Cafecito Boliviano ofrece espacios publicitarios, artículos patrocinados y presencia en el boletín semanal, con audiencia de profesionales del café en Bolivia.' },
+      { type: 'p', text: 'Café Posdata ofrece espacios publicitarios, artículos patrocinados y presencia en el boletín semanal, con audiencia de profesionales del café en Bolivia.' },
       { type: 'h2', text: 'Espacios disponibles' },
       { type: 'list', items: [
         'Cabecera principal 1110x160: Bs 250 al mes.',
@@ -117,9 +117,9 @@ export const pages: Page[] = [
       { type: 'p', text: 'La redacción propone un tema útil para el lector y lo escribe. El anunciante recibe el texto antes de publicarlo para verificar datos propios, sin control editorial sobre el contenido. Toda pieza se marca como patrocinada.' },
       { type: 'h2', text: 'Condiciones' },
       { type: 'p', text: 'Los contratos de cabecera y patrocinio de sección se trabajan con compromiso mínimo de tres meses. Se emite factura por cada período. No se aceptan anuncios engañosos ni promesas sin sustento.' },
-      { type: 'p', text: 'Para una propuesta a medida, escriba a patrocinio@cafecitoboliviano.bo con el objetivo de la campaña y el período.' },
+      { type: 'p', text: 'Para una propuesta a medida, escriba a patrocinio@cafeboliviano.com con el objetivo de la campaña y el período.' },
     ],
-    seo: { title: 'Anúnciese con nosotros | Cafecito Boliviano', description: 'Tarifas de publicidad, patrocinios y artículos patrocinados.', keywords: ['publicidad', 'patrocinio', 'tarifas'] },
+    seo: { title: 'Anúnciese con nosotros | Café Posdata', description: 'Tarifas de publicidad, patrocinios y artículos patrocinados.', keywords: ['publicidad', 'patrocinio', 'tarifas'] },
   },
   {
     id: 'pg6',
@@ -140,7 +140,7 @@ export const pages: Page[] = [
       { type: 'h2', text: 'Frecuencia y datos' },
       { type: 'p', text: 'Un envío por semana, sin publicidad adicional fuera del espacio reservado. Puede darse de baja en cualquier momento desde el enlace al pie de cada correo.' },
     ],
-    seo: { title: 'Boletín del viernes | Cafecito Boliviano', description: 'Suscríbase al resumen semanal de noticias de café en Bolivia.', keywords: ['boletín', 'newsletter'] },
+    seo: { title: 'Boletín del viernes | Café Posdata', description: 'Suscríbase al resumen semanal de noticias de café en Bolivia.', keywords: ['boletín', 'newsletter'] },
   },
   {
     id: 'pg7',
@@ -150,7 +150,7 @@ export const pages: Page[] = [
     updated: '2026-10-15',
     status: 'publicado',
     body: [
-      { type: 'p', text: 'Esta política describe el tratamiento de datos personales en Cafecito Boliviano, conforme a la normativa boliviana de protección de datos personales.' },
+      { type: 'p', text: 'Esta política describe el tratamiento de datos personales en Café Posdata, conforme a la normativa boliviana de protección de datos personales.' },
       { type: 'h2', text: 'Datos que recogemos' },
       { type: 'list', items: [
         'Correo electrónico y nombre, cuando se suscribe al boletín o envía un formulario.',
@@ -160,11 +160,11 @@ export const pages: Page[] = [
       { type: 'h2', text: 'Finalidad' },
       { type: 'p', text: 'Los datos se usan exclusivamente para enviar el boletín solicitado, responder consultas y gestionar solicitudes comerciales. No se venden ni se ceden a terceros.' },
       { type: 'h2', text: 'Sus derechos' },
-      { type: 'p', text: 'Puede solicitar acceso, rectificación o supresión de sus datos escribiendo a editorial@cafecitoboliviano.bo. La solicitud se atiende en un plazo máximo de diez días hábiles.' },
+      { type: 'p', text: 'Puede solicitar acceso, rectificación o supresión de sus datos escribiendo a editorial@cafeboliviano.com. La solicitud se atiende en un plazo máximo de diez días hábiles.' },
       { type: 'h2', text: 'Conservación' },
       { type: 'p', text: 'Los datos de suscripción se conservan mientras la suscripción esté activa. Al darse de baja, se eliminan en un plazo de treinta días.' },
     ],
-    seo: { title: 'Política de privacidad | Cafecito Boliviano', description: 'Tratamiento de datos personales y derechos del usuario.', keywords: ['privacidad', 'datos personales'] },
+    seo: { title: 'Política de privacidad | Café Posdata', description: 'Tratamiento de datos personales y derechos del usuario.', keywords: ['privacidad', 'datos personales'] },
   },
   {
     id: 'pg8',
@@ -184,7 +184,7 @@ export const pages: Page[] = [
       { type: 'h2', text: 'Cómo controlarlas' },
       { type: 'p', text: 'Puede bloquear o eliminar las cookies desde la configuración de su navegador. El bloqueo de las cookies técnicas puede afectar el funcionamiento de algunas vistas.' },
     ],
-    seo: { title: 'Política de cookies | Cafecito Boliviano', description: 'Cookies propias y de medición utilizadas por el sitio.', keywords: ['cookies'] },
+    seo: { title: 'Política de cookies | Café Posdata', description: 'Cookies propias y de medición utilizadas por el sitio.', keywords: ['cookies'] },
   },
   {
     id: 'pg9',
@@ -206,7 +206,7 @@ export const pages: Page[] = [
       { type: 'h2', text: 'Actualizaciones' },
       { type: 'p', text: 'Estos términos pueden actualizarse. La versión vigente es la publicada en esta página, con fecha de última modificación.' },
     ],
-    seo: { title: 'Términos y condiciones | Cafecito Boliviano', description: 'Condiciones de uso del sitio.', keywords: ['términos', 'uso'] },
+    seo: { title: 'Términos y condiciones | Café Posdata', description: 'Condiciones de uso del sitio.', keywords: ['términos', 'uso'] },
   },
   {
     id: 'pg10',
@@ -218,7 +218,7 @@ export const pages: Page[] = [
     body: [
       { type: 'p', text: 'Cualquier persona puede presentar una queja sobre un contenido publicado en este sitio. El proceso es gratuito y no requiere identificación pública.' },
       { type: 'h2', text: 'Cómo presentarla' },
-      { type: 'p', text: 'Escriba a editorial@cafecitoboliviano.bo con el enlace de la pieza, la descripción del motivo y, si corresponde, la prueba que respalda su reclamo.' },
+      { type: 'p', text: 'Escriba a editorial@cafeboliviano.com con el enlace de la pieza, la descripción del motivo y, si corresponde, la prueba que respalda su reclamo.' },
       { type: 'h2', text: 'Plazos' },
       { type: 'list', items: [
         'Acuse de recibo: hasta tres días hábiles.',
@@ -228,6 +228,6 @@ export const pages: Page[] = [
       { type: 'h2', text: 'Recursos' },
       { type: 'p', text: 'Si la respuesta no es satisfactoria, puede escalar a la dirección de la publicación solicitando una segunda revisión.' },
     ],
-    seo: { title: 'Política de quejas y reclamos | Cafecito Boliviano', description: 'Proceso de quejas sobre contenidos publicados.', keywords: ['quejas', 'reclamos'] },
+    seo: { title: 'Política de quejas y reclamos | Café Posdata', description: 'Proceso de quejas sobre contenidos publicados.', keywords: ['quejas', 'reclamos'] },
   },
 ];

@@ -188,7 +188,7 @@ export default function PostEditorView({ params }: Props) {
       comments: existing?.comments ?? 0,
       body: draft.blocks,
       seo: {
-        title: draft.seoTitle || draft.title || 'Cafecito Boliviano',
+        title: draft.seoTitle || draft.title || 'Café Posdata',
         description: draft.seoDescription || draft.deck,
         keywords: draft.seoKeywords
           .split(',')
