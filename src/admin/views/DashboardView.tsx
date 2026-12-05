@@ -50,18 +50,7 @@ export default function DashboardView() {
           </div>
         </Card>
         <Card title="Dispositivos" sub="Reparto de sesiones">
-          <div className="adm-donut-row">
-            <Donut data={devicePoints} />
-            <div className="adm-donut-legend">
-              {devicePoints.map((d) => (
-                <div key={d.label} className="adm-legend-item">
-                  <span className="adm-legend-dot" style={{ background: d.color }} />
-                  <span>{d.label}</span>
-                  <strong>{d.value}%</strong>
-                </div>
-              ))}
-            </div>
-          </div>
+          <Donut data={devicePoints} />
         </Card>
       </div>
 

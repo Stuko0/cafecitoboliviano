@@ -1,0 +1,40 @@
+---
+import Icon from './Icon.astro';
+---
+
+<button class="sidebar-reveal" type="button" data-sidebar-reveal title="Mostrar la columna lateral">
+  <Icon name="arrow" />
+  Mostrar columna
+</button>
+
+<script>
+  const KEY = 'cb_sidebar_folded';
+  const reveal = document.querySelector<HTMLElement>('[data-sidebar-reveal]');
+
+  function apply(folded: boolean, persist = true) {
+    document.querySelectorAll('.site-content').forEach((el) => {
+      el.classList.toggle('is-folded', folded);
+    });
+    reveal?.classList.toggle('is-visible', folded);
+    if (persist) {
+      try {
+        window.localStorage.setItem(KEY, folded ? '1' : '0');
+      } catch {
+        /* sin almacenamiento: el estado dura solo en esta página */
+      }
+    }
+  }
+
+  let stored = false;
+  try {
+    stored = window.localStorage.getItem(KEY) === '1';
+  } catch {
+    stored = false;
+  }
+  apply(stored, false);
+
+  document.querySelectorAll('[data-sidebar-fold]').forEach((btn) => {
+    btn.addEventListener('click', () => apply(true));
+  });
+  reveal?.addEventListener('click', () => apply(false));
+</script>

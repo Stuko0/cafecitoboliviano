@@ -1,5 +1,6 @@
 ---
 import AdSlot from './AdSlot.astro';
+import Icon from './Icon.astro';
 import SubscribeBox from './SubscribeBox.astro';
 import Cover from './Cover.astro';
 import { categories, categoryCount, formatDateShort, recentPosts } from '../data';
@@ -13,6 +14,12 @@ const mini = recentPosts(5);
 ---
 
 <aside class="widget-area" aria-label="Barra lateral">
+  <div class="sidebar-fold">
+    <button class="sidebar-fold__btn" type="button" data-sidebar-fold title="Ocultar la columna lateral">
+      Ocultar columna
+      <Icon name="arrow" />
+    </button>
+  </div>
   <div>
     <AdSlot variant="sidebar" label="Barra lateral" />
     <SubscribeBox />
