@@ -107,6 +107,15 @@ def main():
         heights = page.evaluate("""() => Array.from(document.querySelectorAll('.section-group .card-grid > .section-group__col')).map(c => Math.round(c.getBoundingClientRect().height))""")
         check("inicio: columnas parejas", bool(heights) and (max(heights) - min(heights)) <= 160, heights)
 
+        # alineación del inicio
+        align = page.evaluate("""() => Array.from(document.querySelectorAll('.section-group')).map(g => {
+            const heads = Array.from(g.querySelectorAll('.block-title')).map(h => Math.round(h.getBoundingClientRect().height));
+            const tops = Array.from(g.querySelectorAll('.card__media')).slice(0, 3).map(m => Math.round(m.getBoundingClientRect().top));
+            return { heads, tops };
+        })""")
+        check("inicio: encabezados de columna alineados", all(max(s["heads"]) - min(s["heads"]) <= 4 for s in align), [s["heads"] for s in align])
+        check("inicio: portadas alineadas entre columnas", all(len(s["tops"]) < 2 or max(s["tops"]) - min(s["tops"]) <= 4 for s in align), [s["tops"] for s in align])
+
         # marca
         check("marca: título", "Café Posdata" in page.title(), page.title())
         check("marca: logotipo", page.evaluate("() => { const i = document.querySelector('.masthead__brand img'); return i ? i.naturalWidth > 0 : false; }"))
@@ -132,24 +141,26 @@ def main():
         page.click("[data-sidebar-fold]")
         page.wait_for_timeout(300)
         trigger = page.evaluate("() => { const t = document.querySelector('.sidebar-trigger'); return { pos: getComputedStyle(t).position, col: getComputedStyle(document.querySelector('.widget-area')).display }; }")
-        check("columna: disparador superpuesto al contenido", trigger["pos"] == "absolute", trigger)
+        tab = page.evaluate("""() => {
+            const t = document.querySelector('.sidebar-trigger');
+            const r = t.getBoundingClientRect();
+            return { pos: getComputedStyle(t).position, writing: getComputedStyle(t).writingMode,
+                     right: Math.round(window.innerWidth - r.right), centro: Math.round(r.top + r.height / 2),
+                     vh: window.innerHeight, ancho: Math.round(r.width) };
+        }""")
+        check("columna: pestaña fija al borde derecho", tab["pos"] == "fixed" and tab["right"] == 0, tab)
+        check("columna: pestaña vertical centrada", tab["writing"] == "vertical-rl" and abs(tab["centro"] - tab["vh"] / 2) <= 12, tab)
+        check("columna: pestaña discreta", 30 <= tab["ancho"] <= 60, tab["ancho"])
         franja = page.evaluate("""() => {
             const w = document.querySelector('.sidebar-trigger-wrap');
             const b = document.querySelector('.sidebar-trigger');
             return { altoWrap: Math.round(w.getBoundingClientRect().height), posBoton: getComputedStyle(b).position };
         }""")
         check("columna: sin franja blanca", franja["altoWrap"] <= 1, franja)
-        check("columna: disparador superpuesto al contenido", franja["posBoton"] == "absolute", franja["posBoton"])
         check("columna: plegada oculta", trigger["col"] == "none", trigger["col"])
 
         copy_trigger = page.evaluate("() => document.querySelector('[data-sidebar-open]').textContent.trim().toLowerCase()")
         check("columna: el disparador dice menú", "menú" in copy_trigger, copy_trigger)
-
-        top_a = page.evaluate("() => Math.round(document.querySelector('.sidebar-trigger').getBoundingClientRect().top)")
-        page.mouse.wheel(0, 600)
-        page.wait_for_timeout(400)
-        top_b = page.evaluate("() => Math.round(document.querySelector('.sidebar-trigger').getBoundingClientRect().top)")
-        check("columna: el disparador se desplaza con el scroll", page.evaluate("() => window.scrollY") > 100 and top_b < top_a, f"{top_a}->{top_b}")
 
         page.evaluate("() => window.scrollTo(0, 0)")
         page.click("[data-sidebar-open]")
