@@ -1,0 +1,77 @@
+---
+import Avatar from './Avatar.astro';
+import { commentsFor } from '../data';
+
+interface Props {
+  slug: string;
+}
+const { slug } = Astro.props;
+const list = commentsFor(slug);
+---
+
+<section class="comments" data-comments>
+  <div class="block-title">
+    <h2>Comentarios</h2>
+    <span class="block-title__more">{list.length}</span>
+  </div>
+
+  {
+    list.length === 0 ? (
+      <div class="empty-state">
+        <h3>Sin comentarios todavía</h3>
+        <p>Sea el primero en comentar esta pieza.</p>
+      </div>
+    ) : (
+      list.map((c) => (
+        <article class="comment">
+          <Avatar name={c.author} size={46} />
+          <div>
+            <div>
+              <span class="comment__name">{c.author}</span>
+              <time class="comment__time" datetime={c.date}>
+                {new Date(c.date).toLocaleDateString('es-BO', { day: 'numeric', month: 'long', year: 'numeric' })}
+              </time>
+            </div>
+            <p>{c.content}</p>
+          </div>
+        </article>
+      ))
+    )
+  }
+
+  <form class="comment-form" data-comment-form>
+    <div class="form-grid">
+      <div class="field">
+        <label for={`c-name-${slug}`}>Nombre</label>
+        <input id={`c-name-${slug}`} name="name" type="text" required />
+      </div>
+      <div class="field">
+        <label for={`c-email-${slug}`}>Correo</label>
+        <input id={`c-email-${slug}`} name="email" type="email" required />
+      </div>
+      <div class="field field--full">
+        <label for={`c-body-${slug}`}>Comentario</label>
+        <textarea id={`c-body-${slug}`} name="body" required></textarea>
+      </div>
+    </div>
+    <div>
+      <button class="btn btn--navy" type="submit">Enviar comentario</button>
+      <p class="form-status" data-comment-status hidden style="margin-top:14px;"></p>
+    </div>
+    <p class="field__hint">Los comentarios pasan por moderación antes de publicarse.</p>
+  </form>
+</section>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-comment-form]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const status = form.querySelector<HTMLElement>('[data-comment-status]');
+      if (status) {
+        status.hidden = false;
+        status.textContent = 'Comentario enviado. Queda pendiente de moderación.';
+      }
+      form.reset();
+    });
+  });
+</script>

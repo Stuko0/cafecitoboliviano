@@ -1,0 +1,19 @@
+---
+import Avatar from './Avatar.astro';
+import type { Author } from '../data';
+
+interface Props {
+  author: Author;
+}
+const { author } = Astro.props;
+---
+
+<section class="author-box">
+  <Avatar name={author.name} size={92} />
+  <div>
+    <h2 class="author-box__name">{author.name}</h2>
+    <p class="author-box__role">{author.role} · {author.location}</p>
+    <p class="author-box__bio">{author.bio}</p>
+    <a class="btn btn--outline btn--sm" href={`/author/${author.slug}/`}>Ver todos sus artículos</a>
+  </div>
+</section>

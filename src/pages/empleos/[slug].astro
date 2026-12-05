@@ -1,0 +1,98 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import { activeJobs, formatDateLong } from '../../data';
+
+export async function getStaticPaths() {
+  return activeJobs().map((job) => ({ params: { slug: job.slug }, props: { job } }));
+}
+
+const { job } = Astro.props;
+const others = activeJobs().filter((j) => j.slug !== job.slug).slice(0, 3);
+---
+
+<BaseLayout title={`${job.title} en ${job.company}`} description={job.description.slice(0, 150)}>
+  <Breadcrumb items={[{ label: 'Bolsa de trabajo', href: '/empleos/' }, { label: job.title }]} />
+
+  <div class="container">
+    <AdSlot variant="header" label="Cabecera principal" />
+
+    <div class="site-content">
+      <div class="content-area">
+        <article class="job-detail">
+          <header class="article-header">
+            <span class="article-header__kicker">{job.category} · {job.plan}</span>
+            <h1>{job.title}</h1>
+            <p class="article-header__deck">{job.company} · {job.location}</p>
+            <div class="article-meta">
+              <span>Publicada el {formatDateLong(job.posted)}</span>
+              <span class="article-meta__sep">|</span>
+              <span>Expira el {formatDateLong(job.expires)}</span>
+              <span class="article-meta__sep">|</span>
+              <span>{job.views} vistas</span>
+            </div>
+          </header>
+
+          <div class="detail-grid">
+            <div class="prose">
+              <p>{job.description}</p>
+              <h2>Qué se ofrece</h2>
+              <ul>
+                <li>Contrato según modalidad indicada: {job.type}.</li>
+                <li>Remuneración informada: {job.salary}.</li>
+                <li>Ubicación: {job.location}.</li>
+              </ul>
+              <h2>Cómo postular</h2>
+              <p>
+                Envíe su currículum y una carta breve a
+                <a href={`mailto:${job.applyEmail}`}> {job.applyEmail}</a>
+                {' '}indicando el puesto en el asunto. La vacante se retira al cubrirse.
+              </p>
+              <div class="share-bar">
+                <a class="btn btn--navy" href={`mailto:${job.applyEmail}`}>Postular por correo</a>
+                <a class="btn btn--outline" href="/empleos/">Ver todas las vacantes</a>
+              </div>
+            </div>
+
+            <aside class="detail-facts">
+              <h2 class="widget__title">Datos de la oferta</h2>
+              <dl>
+                <dt>Empresa</dt><dd>{job.company}</dd>
+                <dt>Sede</dt><dd>{job.location}</dd>
+                <dt>Categoría</dt><dd>{job.category}</dd>
+                <dt>Modalidad</dt><dd>{job.type}</dd>
+                <dt>Salario</dt><dd>{job.salary}</dd>
+                <dt>Plan</dt><dd>{job.plan}</dd>
+                <dt>Publicada</dt><dd>{job.posted}</dd>
+              </dl>
+            </aside>
+          </div>
+
+          {others.length > 0 && (
+            <section>
+              <div class="block-title"><h2>Otras vacantes</h2></div>
+              <div class="post-list">
+                {others.map((o) => (
+                  <div class="job-row">
+                    <div>
+                      <h3 class="job-row__title"><a href={`/empleos/${o.slug}/`}>{o.title}</a></h3>
+                      <div class="job-row__meta">
+                        <span>{o.company}</span>
+                        <span>{o.location}</span>
+                        <span>{o.type}</span>
+                      </div>
+                    </div>
+                    <a class="btn btn--outline btn--sm" href={`/empleos/${o.slug}/`}>Ver</a>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+        </article>
+      </div>
+      <Sidebar variant="article" />
+    </div>
+  </div>
+</BaseLayout>

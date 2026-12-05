@@ -1,0 +1,92 @@
+---
+import Icon from './Icon.astro';
+---
+
+<div class="popup" data-newsletter-popup role="dialog" aria-modal="true" aria-labelledby="popup-title" hidden>
+  <div class="popup__card">
+    <button class="popup__close" type="button" data-popup-close aria-label="Cerrar">×</button>
+    <div class="popup__body">
+      <h2 id="popup-title">Reciba el resumen del viernes</h2>
+      <p>Mercado, cosecha, instituciones y agenda del café boliviano, en un solo correo. Sin publicidad fuera del espacio reservado.</p>
+      <form data-newsletter-form>
+        <div class="field">
+          <label for="popup-email">Correo electrónico</label>
+          <input id="popup-email" type="email" name="email" placeholder="su@correo.bo" required />
+        </div>
+        <button class="btn btn--navy btn--block" type="submit" style="margin-top:12px;">Suscribirme</button>
+        <p class="form-status" data-newsletter-status hidden style="margin-top:12px;"></p>
+      </form>
+    </div>
+    <div class="popup__aside">
+      <strong>Viernes</strong>
+      <span>Un correo por semana</span>
+      <span>Cancelación en un clic</span>
+    </div>
+  </div>
+</div>
+
+<div class="whatsapp-bar" data-whatsapp-bar role="region" aria-label="Canal de WhatsApp">
+  <div class="container whatsapp-bar__inner">
+    <p><strong>Cafecito Boliviano en WhatsApp:</strong> avisos de cosecha, precio y eventos.</p>
+    <div class="whatsapp-bar__actions">
+      <a class="btn btn--pill-white" href="https://whatsapp.com/channel/000000000000000000" target="_blank" rel="noopener">
+        Unirme al canal
+      </a>
+      <button type="button" data-whatsapp-close>No, gracias</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  const KEY_POPUP = 'cb_popup_dismissed';
+  const KEY_BAR = 'cb_bar_dismissed';
+
+  const popup = document.querySelector<HTMLElement>('[data-newsletter-popup]');
+  const bar = document.querySelector<HTMLElement>('[data-whatsapp-bar]');
+
+  function openPopup() {
+    if (!popup || localStorage.getItem(KEY_POPUP)) return;
+    popup.hidden = false;
+    popup.classList.add('is-open');
+  }
+
+  function closePopup() {
+    if (!popup) return;
+    popup.classList.remove('is-open');
+    popup.hidden = true;
+    localStorage.setItem(KEY_POPUP, '1');
+  }
+
+  document.querySelector('[data-popup-close]')?.addEventListener('click', closePopup);
+  popup?.addEventListener('click', (e) => {
+    if (e.target === popup) closePopup();
+  });
+
+  document.querySelectorAll<HTMLFormElement>('[data-newsletter-form]').forEach((form) => {
+    if (form.dataset.bound === '1') return;
+    form.dataset.bound = '1';
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const status = form.querySelector<HTMLElement>('[data-newsletter-status]');
+      if (status) {
+        status.hidden = false;
+        status.textContent = 'Suscripción registrada. Revise su correo para confirmar.';
+      }
+      localStorage.setItem(KEY_POPUP, '1');
+      window.setTimeout(closePopup, 1800);
+    });
+  });
+
+  function openBar() {
+    if (!bar || localStorage.getItem(KEY_BAR)) return;
+    bar.classList.add('is-open');
+  }
+
+  document.querySelector('[data-whatsapp-close]')?.addEventListener('click', () => {
+    bar?.classList.remove('is-open');
+    localStorage.setItem(KEY_BAR, '1');
+  });
+
+  window.setTimeout(openPopup, 12000);
+  window.setTimeout(openBar, 5000);
+</script>

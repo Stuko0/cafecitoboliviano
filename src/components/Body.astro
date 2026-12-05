@@ -1,0 +1,62 @@
+---
+import type { BodyBlock } from '../data';
+import Cover from './Cover.astro';
+import AdSlot from './AdSlot.astro';
+
+interface Props {
+  blocks: BodyBlock[];
+}
+const { blocks } = Astro.props;
+---
+
+<div class="prose">
+  {
+    blocks.map((block) => {
+      switch (block.type) {
+        case 'p':
+          return <p set:html={block.text} />;
+        case 'h2':
+          return <h2>{block.text}</h2>;
+        case 'h3':
+          return <h3>{block.text}</h3>;
+        case 'quote':
+          return (
+            <blockquote>
+              {block.text}
+              {block.cite && <footer style="font-size:15px;font-weight:500;color:#6b6b6b;margin-top:10px;">{block.cite}</footer>}
+            </blockquote>
+          );
+        case 'list':
+          return (
+            <ul>
+              {block.items.map((item) => (
+                <li set:html={item} />
+              ))}
+            </ul>
+          );
+        case 'takeaways':
+          return (
+            <aside class="takeaways">
+              <h2>{block.title}</h2>
+              <ul>
+                {block.items.map((item) => (
+                  <li set:html={item} />
+                ))}
+              </ul>
+            </aside>
+          );
+        case 'image':
+          return (
+            <figure>
+              <Cover seed={block.seed} alt={block.caption} />
+              <figcaption>{block.caption}</figcaption>
+            </figure>
+          );
+        case 'ad':
+          return <AdSlot variant="inarticle" label="Dentro del artículo" />;
+        default:
+          return null;
+      }
+    })
+  }
+</div>

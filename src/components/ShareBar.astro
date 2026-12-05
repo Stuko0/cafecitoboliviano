@@ -1,0 +1,43 @@
+---
+import Icon from './Icon.astro';
+---
+
+<div class="share-bar" data-share-bar>
+  <span class="share-bar__label">Compartir</span>
+  <a data-share="x" href="#" target="_blank" rel="noopener" aria-label="Compartir en X"><Icon name="x" /></a>
+  <a data-share="facebook" href="#" target="_blank" rel="noopener" aria-label="Compartir en Facebook"><Icon name="facebook" /></a>
+  <a data-share="whatsapp" href="#" target="_blank" rel="noopener" aria-label="Compartir en WhatsApp"><Icon name="whatsapp" /></a>
+  <a data-share="linkedin" href="#" target="_blank" rel="noopener" aria-label="Compartir en LinkedIn"><Icon name="linkedin" /></a>
+  <button type="button" data-share="copy" aria-label="Copiar enlace"><Icon name="file" /></button>
+  <span data-copy-status aria-live="polite" style="font-family:var(--font-ui);font-size:12px;color:var(--meta);"></span>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLElement>('[data-share-bar]').forEach((bar) => {
+    const url = encodeURIComponent(location.href);
+    const text = encodeURIComponent(document.title);
+    const map: Record<string, string> = {
+      x: `https://x.com/intent/tweet?url=${url}&text=${text}`,
+      facebook: `https://www.facebook.com/sharer/sharer.php?u=${url}`,
+      whatsapp: `https://wa.me/?text=${text}%20${url}`,
+      linkedin: `https://www.linkedin.com/sharing/share-offsite/?url=${url}`,
+    };
+    bar.querySelectorAll<HTMLAnchorElement>('a[data-share]').forEach((a) => {
+      const kind = a.dataset.share ?? '';
+      if (map[kind]) a.href = map[kind];
+    });
+    const copy = bar.querySelector<HTMLButtonElement>('button[data-share="copy"]');
+    const status = bar.querySelector<HTMLElement>('[data-copy-status]');
+    copy?.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(location.href);
+        if (status) status.textContent = 'Enlace copiado';
+      } catch {
+        if (status) status.textContent = 'No se pudo copiar';
+      }
+      window.setTimeout(() => {
+        if (status) status.textContent = '';
+      }, 2500);
+    });
+  });
+</script>

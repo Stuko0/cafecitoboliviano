@@ -1,0 +1,40 @@
+---
+interface Props {
+  title?: string;
+  text?: string;
+}
+const {
+  title = 'Reciba el resumen',
+  text = 'Un correo cada viernes con lo más importante del café boliviano.',
+} = Astro.props;
+---
+
+<div class="subscribe-box">
+  <h3>{title}</h3>
+  <p>{text}</p>
+  <form data-newsletter-form>
+    <label class="visually-hidden" for={`sub-${title.replace(/\W/g, '')}`}>Correo electrónico</label>
+    <input id={`sub-${title.replace(/\W/g, '')}`} type="email" name="email" placeholder="su@correo.bo" required />
+    <button class="btn btn--pill-white" type="submit">Suscribirme</button>
+    <p class="form-status" data-newsletter-status hidden></p>
+    <p class="subscribe-box__note">Puede darse de baja en cualquier momento.</p>
+  </form>
+</div>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-newsletter-form]').forEach((form) => {
+    if (form.dataset.bound === '1') return;
+    form.dataset.bound = '1';
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const status = form.querySelector<HTMLElement>('[data-newsletter-status]');
+      const input = form.querySelector<HTMLInputElement>('input[type="email"]');
+      if (!input?.value) return;
+      if (status) {
+        status.hidden = false;
+        status.textContent = 'Suscripción registrada. Revise su correo para confirmar.';
+      }
+      form.reset();
+    });
+  });
+</script>

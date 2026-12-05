@@ -1,0 +1,40 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import JobBoard, { type JobItem } from '../../components/islands/JobBoard';
+import { activeJobs } from '../../data';
+
+const list = activeJobs();
+const items: JobItem[] = list.map((job) => ({
+  url: `/empleos/${job.slug}/`,
+  title: job.title,
+  company: job.company,
+  location: job.location,
+  category: job.category,
+  type: job.type,
+  salary: job.salary,
+  plan: job.plan,
+  posted: job.posted,
+  views: job.views,
+}));
+---
+
+<BaseLayout title="Bolsa de trabajo" description="Vacantes del sector café en Bolivia: barismo, tostado, gestión, comercio y logística.">
+  <div class="container">
+    <div class="archive-header" style="padding-top:26px;">
+      <span class="card__kicker">Oportunidades</span>
+      <h1>Bolsa de trabajo</h1>
+      <p>Vacantes de cafeterías, tostadurías, cooperativas y empresas del sector. Las ofertas se publican por tres meses.</p>
+    </div>
+
+    <AdSlot variant="mid" label="Barra intermedia" />
+
+    <div class="site-content">
+      <div class="content-area">
+        <JobBoard jobs={items} client:load />
+      </div>
+      <Sidebar variant="home" />
+    </div>
+  </div>
+</BaseLayout>

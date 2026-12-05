@@ -1,0 +1,94 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import Body from '../components/Body.astro';
+import Sidebar from '../components/Sidebar.astro';
+import { getPage, settings } from '../data';
+
+const page = getPage('contacto');
+if (!page) throw new Error('Falta la página de contacto');
+---
+
+<BaseLayout title={page.seo.title} description={page.seo.description}>
+  <div class="page-hero">
+    <div class="container">
+      <span class="card__kicker" style="color:var(--lav);">Página</span>
+      <h1>{page.title}</h1>
+      <p>{page.deck}</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <AdSlot variant="header" label="Cabecera principal" />
+
+    <div class="site-content">
+      <div class="content-area prose-page">
+        <Body blocks={page.body} />
+
+        <div class="callout">
+          <h3>Correos directos</h3>
+          <ul style="padding-left:18px;margin:0;">
+            <li>Redacción: {settings.editorEmail}</li>
+            <li>Patrocinios: {settings.sponsorEmail}</li>
+            <li>Bolsa de trabajo: {settings.jobsEmail}</li>
+          </ul>
+        </div>
+
+        <form class="comment-form" data-contact-form>
+          <div class="form-grid">
+            <div class="field">
+              <label for="c-name">Nombre</label>
+              <input id="c-name" name="name" type="text" required />
+            </div>
+            <div class="field">
+              <label for="c-company">Organización</label>
+              <input id="c-company" name="company" type="text" />
+            </div>
+            <div class="field">
+              <label for="c-email">Correo</label>
+              <input id="c-email" name="email" type="email" required />
+            </div>
+            <div class="field">
+              <label for="c-phone">Teléfono</label>
+              <input id="c-phone" name="phone" type="tel" placeholder="+591 ..." />
+            </div>
+            <div class="field field--full">
+              <label for="c-subject">Asunto</label>
+              <select id="c-subject" name="subject" required>
+                <option value="Publicidad">Publicidad</option>
+                <option value="Empleos">Empleos</option>
+                <option value="Alianzas">Alianzas</option>
+                <option value="Editorial">Editorial</option>
+                <option value="General">General</option>
+              </select>
+            </div>
+            <div class="field field--full">
+              <label for="c-message">Mensaje</label>
+              <textarea id="c-message" name="message" rows="6" required></textarea>
+            </div>
+          </div>
+          <div>
+            <button class="btn btn--navy" type="submit">Enviar mensaje</button>
+            <p class="form-status" data-contact-status hidden style="margin-top:14px;"></p>
+          </div>
+          <p class="field__hint">Formulario de demostración: el mensaje no se envía a ningún servidor.</p>
+        </form>
+      </div>
+      <Sidebar variant="home" />
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll<HTMLFormElement>('[data-contact-form]').forEach((form) => {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const status = form.querySelector<HTMLElement>('[data-contact-status]');
+        if (status) {
+          status.hidden = false;
+          status.textContent = 'Mensaje registrado en la bandeja del panel de administración. Respuesta en dos días hábiles.';
+        }
+        form.reset();
+      });
+    });
+  </script>
+</BaseLayout>

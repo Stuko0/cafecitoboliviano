@@ -1,0 +1,37 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import Sidebar from '../components/Sidebar.astro';
+import SearchIsland, { type SearchItem } from '../components/islands/SearchIsland';
+import { formatDateShort, getAuthor, getCategory, postUrl, published } from '../data';
+
+const items: SearchItem[] = published.map((post) => ({
+  url: postUrl(post),
+  title: post.title,
+  deck: post.deck,
+  date: formatDateShort(post.date),
+  category: getCategory(post.category)?.name ?? 'Sin categoría',
+  author: getAuthor(post.author)?.name ?? 'Redacción',
+  seed: post.coverSeed,
+  minutes: post.readingMinutes,
+}));
+---
+
+<BaseLayout title="Buscar" description="Busque artículos, categorías y autores de Cafecito Boliviano.">
+  <div class="container">
+    <div class="archive-header" style="padding-top:26px;">
+      <span class="card__kicker">Sitio</span>
+      <h1>Buscar</h1>
+      <p>{published.length} artículos publicados. Escriba una o varias palabras para filtrar.</p>
+    </div>
+
+    <AdSlot variant="mid" label="Barra intermedia" />
+
+    <div class="site-content">
+      <div class="content-area">
+        <SearchIsland items={items} client:load />
+      </div>
+      <Sidebar variant="home" />
+    </div>
+  </div>
+</BaseLayout>

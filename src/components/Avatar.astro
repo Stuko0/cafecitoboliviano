@@ -1,0 +1,46 @@
+---
+interface Props {
+  name: string;
+  size?: number;
+  class?: string;
+}
+const { name, size = 96 } = Astro.props;
+const initials = name
+  .split(/\s+/)
+  .slice(0, 2)
+  .map((w) => w[0])
+  .join('')
+  .toUpperCase();
+let h = 0;
+for (let i = 0; i < name.length; i++) h = (h * 31 + name.charCodeAt(i)) % 360;
+const bg = ['#071c39', '#284059', '#1f3d2b', '#3a2a1c'][h % 4];
+---
+
+<svg
+  width={size}
+  height={size}
+  viewBox="0 0 100 100"
+  role="img"
+  aria-label={name}
+  class="avatar-svg"
+>
+  <circle cx="50" cy="50" r="50" fill={bg} />
+  <circle cx="50" cy="50" r="44" fill="none" stroke="#cdbfe3" strokeWidth="1.5" opacity="0.7" />
+  <text
+    x="50"
+    y="50"
+    text-anchor="middle"
+    dominant-baseline="central"
+    font-family="Raleway, sans-serif"
+    font-size="34"
+    font-weight="700"
+    fill="#ffffff"
+  >{initials}</text>
+</svg>
+
+<style>
+  .avatar-svg {
+    display: block;
+    border-radius: 50%;
+  }
+</style>

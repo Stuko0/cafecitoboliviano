@@ -1,0 +1,75 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import ArticleCard from '../components/ArticleCard.astro';
+import GroupSection from '../components/GroupSection.astro';
+import Cover from '../components/Cover.astro';
+import Sidebar from '../components/Sidebar.astro';
+import { featuredPost, groups, postUrl, recentPosts, settings } from '../data';
+
+const recent = recentPosts(3);
+const featured = featuredPost();
+const tiles = [
+  { title: 'Bolsa de trabajo', text: 'Vacantes de baristas, tostado, gestión y comercio.', href: '/empleos/', seed: 'tile-empleos' },
+  { title: 'Eventos de café', text: 'Ferias, catas, talleres y competencias del sector.', href: '/eventos/', seed: 'tile-eventos' },
+  { title: 'Boletín del viernes', text: 'El resumen semanal en su correo, sin publicidad.', href: '/boletin/', seed: 'tile-boletin' },
+  { title: 'Anúnciese', text: 'Espacios publicitarios y artículos patrocinados.', href: '/anunciate/', seed: 'tile-anunciate' },
+];
+---
+
+<BaseLayout
+  title="Cafecito Boliviano: noticias de café de Bolivia"
+  description="Publicación diaria de café en Bolivia: caficultura, tostado, cafeterías, mercado y consumo, con fuentes verificables."
+>
+  <div class="container">
+    <AdSlot variant="header" label="Cabecera principal" />
+
+    <div class="site-content">
+      <div class="content-area">
+        <div class="block-title">
+          <h2>Artículos recientes</h2>
+          <a class="block-title__more" href="/buscar/">Ver todos</a>
+        </div>
+        <div class="card-grid">
+          {recent.map((post) => <ArticleCard post={post} />)}
+        </div>
+
+        <article class="featured">
+          <a class="featured__media" href={postUrl(featured)} tabindex="-1" aria-hidden="true">
+            <Cover seed={featured.coverSeed} alt={featured.coverAlt} />
+          </a>
+          <div>
+            <span class="card__kicker">Destacado</span>
+            <h2 class="featured__title"><a href={postUrl(featured)}>{featured.title}</a></h2>
+            <p class="featured__excerpt">{featured.deck}</p>
+            <a class="btn btn--navy btn--sm" href={postUrl(featured)}>Leer el resumen</a>
+          </div>
+        </article>
+
+        {groups.map((group) => (
+          <>
+            <GroupSection group={group} />
+            <AdSlot variant="mid" label="Barra intermedia" />
+          </>
+        ))}
+
+        <div class="block-title">
+          <h2>{settings.name}</h2>
+        </div>
+        <div class="tiles">
+          {tiles.map((tile) => (
+            <a class="tile" href={tile.href}>
+              <Cover seed={tile.seed} alt="" class="tile__bg" />
+              <div class="tile__body">
+                <h3 class="tile__title">{tile.title}</h3>
+                <p class="tile__text">{tile.text}</p>
+              </div>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <Sidebar variant="home" />
+    </div>
+  </div>
+</BaseLayout>

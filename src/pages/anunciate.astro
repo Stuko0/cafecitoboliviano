@@ -1,0 +1,73 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import Body from '../components/Body.astro';
+import Sidebar from '../components/Sidebar.astro';
+import { formatDateLong, getPage } from '../data';
+
+const page = getPage('anunciate');
+if (!page) throw new Error('Falta la página de anunciantes');
+
+const rates = [
+  ['Cabecera principal', '1110x160', 'Bs 250 al mes'],
+  ['Barra intermedia', '1110x130', 'Bs 175 al mes'],
+  ['Barra lateral', '400x250', 'Bs 100 al mes'],
+  ['Patrocinio de sección', 'Según sección', 'Bs 200 al mes'],
+  ['Boletín del viernes', '600x120', 'Bs 140 por envío'],
+  ['Artículo patrocinado', 'Escrito por la redacción', 'Bs 300 por pieza'],
+];
+---
+
+<BaseLayout title={page.seo.title} description={page.seo.description}>
+  <div class="page-hero">
+    <div class="container">
+      <span class="card__kicker" style="color:var(--lav);">Publicidad</span>
+      <h1>{page.title}</h1>
+      <p>{page.deck}</p>
+      <p style="margin-top:14px;font-size:13px;color:rgba(255,255,255,0.65);">
+        Última actualización: {formatDateLong(page.updated)}
+      </p>
+    </div>
+  </div>
+
+  <div class="container">
+    <AdSlot variant="header" label="Cabecera principal" />
+
+    <div class="site-content">
+      <div class="content-area prose-page">
+        <Body blocks={page.body} />
+
+        <div class="block-title"><h2>Tarifas vigentes</h2></div>
+        <table class="rate-table">
+          <thead>
+            <tr>
+              <th>Espacio</th>
+              <th>Medida</th>
+              <th>Tarifa</th>
+            </tr>
+          </thead>
+          <tbody>
+            {rates.map(([name, size, price]) => (
+              <tr>
+                <td>{name}</td>
+                <td>{size}</td>
+                <td>{price}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+
+        <p class="text-meta">
+          Contratos de cabecera y patrocinio de sección con compromiso mínimo de tres meses.
+          Todo contenido patrocinado se marca de forma visible antes del título.
+        </p>
+
+        <div class="share-bar">
+          <a class="btn btn--navy" href="/contacto/">Solicitar una propuesta</a>
+          <a class="btn btn--outline" href="/valores/">Política editorial</a>
+        </div>
+      </div>
+      <Sidebar variant="home" />
+    </div>
+  </div>
+</BaseLayout>

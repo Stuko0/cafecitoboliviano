@@ -1,0 +1,70 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import Icon from '../../components/Icon.astro';
+import { formatMonthDay, publicEvents } from '../../data';
+
+const list = publicEvents();
+const years: Record<string, typeof list> = {};
+for (const event of list) {
+  const year = event.date.slice(0, 4);
+  (years[year] ??= []).push(event);
+}
+const yearKeys = Object.keys(years).sort();
+---
+
+<BaseLayout title="Eventos de café" description="Ferias, catas, talleres, cursos y competencias del sector café en Bolivia.">
+  <div class="container">
+    <div class="archive-header" style="padding-top:26px;">
+      <span class="card__kicker">Agenda</span>
+      <h1>Eventos de café</h1>
+      <p>{list.length} actividades confirmadas. Los organizadores pueden solicitar la inclusión de su evento desde la página de contacto.</p>
+    </div>
+
+    <AdSlot variant="mid" label="Barra intermedia" />
+
+    <div class="site-content">
+      <div class="content-area">
+        {
+          list.length === 0 && (
+            <div class="empty-state">
+              <h3>Sin eventos publicados</h3>
+              <p>No hay actividades confirmadas en este momento.</p>
+            </div>
+          )
+        }
+        {yearKeys.map((year) => (
+          <section>
+            <h2 class="event-year">{year}</h2>
+            {years[year].map((event) => {
+              const day = formatMonthDay(event.date);
+              return (
+                <article class="event-row">
+                  <div class="event-row__date">
+                    <strong>{day.day}</strong>
+                    <span>{day.month}</span>
+                  </div>
+                  <div>
+                    <span class="pill">{event.type}</span>
+                    <h3 class="event-row__title" style="margin-top:10px;">
+                      <a href={`/eventos/${event.slug}/`}>{event.title}</a>
+                    </h3>
+                    <div class="event-row__meta">
+                      <span><Icon name="pin" /> {event.location}</span>
+                      <span><Icon name="users" /> {event.organizer}</span>
+                      <span><Icon name="tag" /> {event.price}</span>
+                    </div>
+                    <p class="card__excerpt" style="margin-top:10px;">{event.description}</p>
+                    <a class="btn btn--outline btn--sm" href={`/eventos/${event.slug}/`}>Ver detalle</a>
+                  </div>
+                </article>
+              );
+            })}
+          </section>
+        ))}
+      </div>
+      <Sidebar variant="home" />
+    </div>
+  </div>
+</BaseLayout>

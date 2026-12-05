@@ -1,0 +1,90 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import Breadcrumb from '../../components/Breadcrumb.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import { formatDateLong, publicEvents } from '../../data';
+
+export async function getStaticPaths() {
+  return publicEvents().map((event) => ({ params: { slug: event.slug }, props: { event } }));
+}
+
+const { event } = Astro.props;
+const others = publicEvents().filter((e) => e.slug !== event.slug).slice(0, 3);
+---
+
+<BaseLayout title={event.title} description={event.description}>
+  <Breadcrumb items={[{ label: 'Eventos', href: '/eventos/' }, { label: event.title }]} />
+
+  <div class="container">
+    <AdSlot variant="header" label="Cabecera principal" />
+
+    <div class="site-content">
+      <div class="content-area">
+        <article class="event-detail">
+          <header class="article-header">
+            <span class="article-header__kicker">{event.type}</span>
+            <h1>{event.title}</h1>
+            <p class="article-header__deck">{event.organizer} · {event.location}</p>
+            <div class="article-meta">
+              <span>Fecha: {formatDateLong(event.date)}</span>
+              <span class="article-meta__sep">|</span>
+              <span>{event.price}</span>
+            </div>
+          </header>
+
+          <div class="detail-grid">
+            <div class="prose">
+              <p>{event.description}</p>
+              <h2>Información práctica</h2>
+              <ul>
+                <li>Fecha: {formatDateLong(event.date)}.</li>
+                <li>Sede: {event.location}.</li>
+                <li>Organiza: {event.organizer}.</li>
+                <li>Costo: {event.price}.</li>
+              </ul>
+              <p>Para confirmar su asistencia o incluir un evento en la agenda, escriba a la redacción.</p>
+              <div class="share-bar">
+                <a class="btn btn--navy" href="/contacto/">Escribir a la redacción</a>
+                <a class="btn btn--outline" href="/eventos/">Ver la agenda completa</a>
+              </div>
+            </div>
+
+            <aside class="detail-facts">
+              <h2 class="widget__title">Ficha</h2>
+              <dl>
+                <dt>Tipo</dt><dd>{event.type}</dd>
+                <dt>Fecha</dt><dd>{event.date}</dd>
+                <dt>Sede</dt><dd>{event.location}</dd>
+                <dt>Organiza</dt><dd>{event.organizer}</dd>
+                <dt>Costo</dt><dd>{event.price}</dd>
+              </dl>
+            </aside>
+          </div>
+
+          {others.length > 0 && (
+            <section>
+              <div class="block-title"><h2>Otros eventos</h2></div>
+              <div class="post-list">
+                {others.map((o) => (
+                  <div class="job-row">
+                    <div>
+                      <h3 class="job-row__title"><a href={`/eventos/${o.slug}/`}>{o.title}</a></h3>
+                      <div class="job-row__meta">
+                        <span>{o.date}</span>
+                        <span>{o.location}</span>
+                        <span>{o.type}</span>
+                      </div>
+                    </div>
+                    <a class="btn btn--outline btn--sm" href={`/eventos/${o.slug}/`}>Ver</a>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+        </article>
+      </div>
+      <Sidebar variant="article" />
+    </div>
+  </div>
+</BaseLayout>

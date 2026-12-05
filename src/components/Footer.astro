@@ -1,0 +1,99 @@
+---
+import Icon from './Icon.astro';
+import { categories, groups, settings } from '../data';
+
+const year = new Date().getFullYear();
+const legal = [
+  { label: 'Privacidad', href: '/privacidad/' },
+  { label: 'Cookies', href: '/cookies/' },
+  { label: 'Términos', href: '/terminos/' },
+  { label: 'Quejas', href: '/quejas/' },
+];
+---
+
+<footer class="site-footer">
+  <div class="footer-newsletter">
+    <div class="container footer-newsletter__inner">
+      <div>
+        <h2>Manténgase al día</h2>
+        <p>Resumen semanal del café boliviano: mercado, cosecha, instituciones y agenda. Los viernes, sin publicidad fuera del espacio reservado.</p>
+      </div>
+      <form data-newsletter-form>
+        <label class="visually-hidden" for="footer-email">Correo electrónico</label>
+        <input id="footer-email" type="email" name="email" placeholder="su@correo.bo" required />
+        <button class="btn btn--pill-white" type="submit">Suscribirme</button>
+        <p class="form-status" data-newsletter-status hidden></p>
+      </form>
+    </div>
+  </div>
+
+  <div class="footer-main">
+    <div class="container footer-grid">
+      <div>
+        <span class="footer-brand">Cafecito Boliviano<span>De la finca a la taza</span></span>
+        <p class="text-meta" style="color:#b9c5d8;font-size:14.5px;">
+          Publicación diaria de café en Bolivia. {settings.address}.
+        </p>
+        <div class="share-bar" style="margin-top:16px;">
+          <a href="https://instagram.com/cafecitoboliviano" aria-label="Instagram"><Icon name="instagram" /></a>
+          <a href="https://facebook.com/cafecitoboliviano" aria-label="Facebook"><Icon name="facebook" /></a>
+          <a href="https://linkedin.com/company/cafecitoboliviano" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+          <a href="https://x.com/cafecitoboliviano" aria-label="X"><Icon name="x" /></a>
+        </div>
+      </div>
+      <div>
+        <h3>Secciones</h3>
+        <ul>
+          {groups.map((g) => (
+            <li><a href={`/seccion/${g.subsections[0].slug}/`}>{g.name}</a></li>
+          ))}
+          <li><a href="/empleos/">Bolsa de trabajo</a></li>
+          <li><a href="/eventos/">Eventos</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3>Categorías</h3>
+        <ul>
+          {categories.slice(0, 8).map((c) => (
+            <li><a href={`/categoria/${c.slug}/`}>{c.name}</a></li>
+          ))}
+        </ul>
+      </div>
+      <div>
+        <h3>Sitio</h3>
+        <ul>
+          <li><a href="/nosotros/">Acerca de</a></li>
+          <li><a href="/valores/">Valores y política editorial</a></li>
+          <li><a href="/escribenos/">Escriba para nosotros</a></li>
+          <li><a href="/anunciate/">Anúnciese</a></li>
+          <li><a href="/contacto/">Contacto</a></li>
+          <li><a href="/boletin/">Boletín</a></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="container footer-bottom">
+    <span>© {year} Cafecito Boliviano. Sitio de demostración con contenido simulado.</span>
+    <div class="footer-bottom__links">
+      {legal.map((l) => <a href={l.href}>{l.label}</a>)}
+      <a href="/admin/">Administración</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+  document.querySelectorAll<HTMLFormElement>('[data-newsletter-form]').forEach((form) => {
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const status = form.querySelector<HTMLElement>('[data-newsletter-status]');
+      const input = form.querySelector<HTMLInputElement>('input[type="email"]');
+      if (!input?.value) return;
+      if (status) {
+        status.hidden = false;
+        status.textContent = 'Suscripción registrada. Revise su correo para confirmar.';
+      }
+      form.reset();
+    });
+  });
+</script>

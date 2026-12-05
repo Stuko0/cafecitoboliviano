@@ -1,0 +1,28 @@
+import type { Tag } from './types';
+
+export const tags: Tag[] = [
+  { id: 't1', slug: 'yungas', name: 'Yungas' },
+  { id: 't2', slug: 'caranavi', name: 'Caranavi' },
+  { id: 't3', slug: 'arabica', name: 'Arábica' },
+  { id: 't4', slug: 'fermentacion', name: 'Fermentación' },
+  { id: 't5', slug: 'tueste', name: 'Tueste' },
+  { id: 't6', slug: 'barismo', name: 'Barismo' },
+  { id: 't7', slug: 'precio-del-cafe', name: 'Precio del café' },
+  { id: 't8', slug: 'exportacion', name: 'Exportación' },
+  { id: 't9', slug: 'agua', name: 'Agua' },
+  { id: 't10', slug: 'espresso', name: 'Espresso' },
+  { id: 't11', slug: 'metodos-manuales', name: 'Métodos manuales' },
+  { id: 't12', slug: 'sostenibilidad', name: 'Sostenibilidad' },
+  { id: 't13', slug: 'empaques', name: 'Empaques' },
+  { id: 't14', slug: 'cochabamba', name: 'Cochabamba' },
+  { id: 't15', slug: 'la-paz', name: 'La Paz' },
+  { id: 't16', slug: 'santa-cruz', name: 'Santa Cruz' },
+  { id: 't17', slug: 'consumidor', name: 'Consumidor' },
+  { id: 't18', slug: 'tendencias', name: 'Tendencias' },
+  { id: 't19', slug: 'instituciones', name: 'Instituciones' },
+  { id: 't20', slug: 'capacitacion', name: 'Capacitación' },
+  { id: 't21', slug: 'cata', name: 'Cata' },
+  { id: 't22', slug: 'cooperativas', name: 'Cooperativas' },
+  { id: 't23', slug: 'clima', name: 'Clima' },
+  { id: 't24', slug: 'beneficio-humedo', name: 'Beneficio húmedo' },
+];

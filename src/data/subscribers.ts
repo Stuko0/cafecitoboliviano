@@ -1,0 +1,40 @@
+import type { Subscriber } from './types';
+
+const rows: [string, string, Subscriber['source'], Subscriber['status'], string, number][] = [
+  ['ana.rojas@correo.bo', 'Ana Rojas', 'Sitio', 'Activo', '2026-11-02', 14],
+  ['diego.m@correo.bo', 'Diego Mendoza', 'Redes', 'Activo', '2026-11-03', 11],
+  ['tostadora.altiplano@bo', 'Tostadora Altiplano', 'Evento', 'Activo', '2026-11-04', 18],
+  ['lucia.mamani@correo.bo', 'Lucía Mamani', 'Sitio', 'Activo', '2026-11-05', 9],
+  ['rperez@correo.bo', 'Rolando Pérez', 'Sitio', 'Activo', '2026-11-06', 6],
+  ['cafeteria.casa@bo', 'Casa del Grano', 'Importado', 'Activo', '2026-11-07', 21],
+  ['crojas@correo.bo', 'Camila Rojas', 'Sitio', 'Activo', '2026-11-08', 12],
+  ['pcolque@correo.bo', 'Pedro Colque', 'Evento', 'Activo', '2026-11-09', 8],
+  ['nguzman@correo.bo', 'Natalia Guzmán', 'Redes', 'Pendiente', '2026-11-10', 0],
+  ['iterceros@correo.bo', 'Iván Terceros', 'Sitio', 'Activo', '2026-11-11', 15],
+  ['savila@correo.bo', 'Sofía Ávila', 'Sitio', 'Activo', '2026-11-12', 7],
+  ['gaguilar@correo.bo', 'Germán Aguilar', 'Redes', 'Activo', '2026-11-13', 10],
+  ['efernandez@correo.bo', 'Elisa Fernández', 'Sitio', 'Baja', '2026-11-14', 3],
+  ['mamani.export@bo', 'Exportadora Cordillera', 'Evento', 'Activo', '2026-11-15', 19],
+  ['jorge.condori@correo.bo', 'Jorge Condori', 'Sitio', 'Activo', '2026-11-16', 5],
+  ['marcela.quispe@correo.bo', 'Marcela Quispe', 'Redes', 'Activo', '2026-11-17', 13],
+  ['cafe.ruta4@bo', 'Café Ruta 4', 'Importado', 'Activo', '2026-11-18', 17],
+  ['fabrizio.l@correo.bo', 'Fabrizio Ledesma', 'Sitio', 'Pendiente', '2026-11-19', 0],
+  ['rocio.salvatierra@correo.bo', 'Rocío Salvatierra', 'Sitio', 'Activo', '2026-11-20', 9],
+  ['escuela.altiplano@bo', 'Escuela de Café Altiplano', 'Evento', 'Activo', '2026-11-21', 22],
+  ['tania.velasco@correo.bo', 'Tania Velasco', 'Redes', 'Activo', '2026-11-22', 4],
+  ['alberto.f@correo.bo', 'Alberto Fuentes', 'Sitio', 'Activo', '2026-11-23', 11],
+  ['coop.caranavi@bo', 'Cooperativa Caranavi', 'Importado', 'Activo', '2026-11-24', 16],
+  ['paula.teran@correo.bo', 'Paola Terán', 'Sitio', 'Activo', '2026-11-25', 6],
+  ['ricardo.blanco@correo.bo', 'Ricardo Blanco', 'Redes', 'Pendiente', '2026-11-26', 0],
+  ['gestion.casadelgrano@bo', 'Casa del Grano (gestión)', 'Evento', 'Activo', '2026-11-27', 20],
+];
+
+export const subscribers: Subscriber[] = rows.map((r, i) => ({
+  id: 's' + (i + 1),
+  email: r[0],
+  name: r[1],
+  source: r[2],
+  status: r[3],
+  subscribed: r[4],
+  opens: r[5],
+}));

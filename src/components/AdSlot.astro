@@ -1,0 +1,20 @@
+---
+interface Props {
+  variant?: 'header' | 'mid' | 'sidebar' | 'inarticle' | 'newsletter';
+  label?: string;
+}
+const { variant = 'mid', label = 'Espacio publicitario' } = Astro.props;
+
+const sizes: Record<string, string> = {
+  header: '1110x160',
+  mid: '1110x130',
+  sidebar: '400x250',
+  inarticle: '1110x130',
+  newsletter: '600x120',
+};
+---
+
+<div class={`ad-slot ad-slot--${variant}`} role="complementary" aria-label={label}>
+  <strong>Publicidad</strong>
+  <span>{label} · {sizes[variant]}</span>
+</div>

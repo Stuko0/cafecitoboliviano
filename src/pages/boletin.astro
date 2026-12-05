@@ -1,0 +1,109 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from '../components/AdSlot.astro';
+import Body from '../components/Body.astro';
+import Sidebar from '../components/Sidebar.astro';
+import { campaigns, getPage, subscribers } from '../data';
+
+const page = getPage('boletin');
+if (!page) throw new Error('Falta la página del boletín');
+
+const active = subscribers.filter((s) => s.status === 'Activo').length;
+const sent = campaigns.filter((c) => c.status === 'Enviada');
+const totalRecipients = sent.reduce((sum, c) => sum + c.recipients, 0);
+const totalOpens = sent.reduce((sum, c) => sum + c.opens, 0);
+const openRate = totalRecipients ? Math.round((totalOpens / totalRecipients) * 100) : 0;
+---
+
+<BaseLayout title={page.seo.title} description={page.seo.description}>
+  <div class="page-hero">
+    <div class="container">
+      <span class="card__kicker" style="color:var(--lav);">Boletín</span>
+      <h1>{page.title}</h1>
+      <p>{page.deck}</p>
+    </div>
+  </div>
+
+  <div class="container">
+    <AdSlot variant="header" label="Cabecera principal" />
+
+    <div class="site-content">
+      <div class="content-area prose-page">
+        <div class="newsletter-stats">
+          <div class="newsletter-stat">
+            <strong>{active}</strong>
+            <span>Suscriptores activos</span>
+          </div>
+          <div class="newsletter-stat">
+            <strong>{openRate}%</strong>
+            <span>Apertura promedio</span>
+          </div>
+          <div class="newsletter-stat">
+            <strong>{sent.length}</strong>
+            <span>Envíos de demostración</span>
+          </div>
+          <div class="newsletter-stat">
+            <strong>Viernes</strong>
+            <span>Envío semanal</span>
+          </div>
+        </div>
+
+        <Body blocks={page.body} />
+
+        <form class="comment-form" data-newsletter-landing>
+          <div class="form-grid">
+            <div class="field">
+              <label for="nl-name">Nombre</label>
+              <input id="nl-name" name="name" type="text" />
+            </div>
+            <div class="field">
+              <label for="nl-email">Correo electrónico</label>
+              <input id="nl-email" name="email" type="email" required />
+            </div>
+          </div>
+          <div>
+            <button class="btn btn--navy" type="submit">Suscribirme al boletín</button>
+            <p class="form-status" data-newsletter-landing-status hidden style="margin-top:14px;"></p>
+          </div>
+          <p class="field__hint">Doble confirmación por correo. Puede darse de baja en cualquier momento.</p>
+        </form>
+
+        {sent.length > 0 && (
+          <>
+            <div class="block-title"><h2>Envíos recientes</h2></div>
+            <div class="post-list">
+              {sent.map((c) => (
+                <div class="job-row">
+                  <div>
+                    <h3 class="job-row__title">{c.subject}</h3>
+                    <div class="job-row__meta">
+                      <span>{c.sent.slice(0, 10)}</span>
+                      <span>{c.recipients} destinatarios</span>
+                      <span>{c.recipients ? Math.round((c.opens / c.recipients) * 100) : 0}% aperturas</span>
+                      <span>{c.recipients ? Math.round((c.clicks / c.recipients) * 100) : 0}% clics</span>
+                    </div>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </>
+        )}
+      </div>
+      <Sidebar variant="home" />
+    </div>
+  </div>
+
+  <script>
+    document.querySelectorAll<HTMLFormElement>('[data-newsletter-landing]').forEach((form) => {
+      form.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const status = form.querySelector<HTMLElement>('[data-newsletter-landing-status]');
+        if (status) {
+          status.hidden = false;
+          status.textContent = 'Suscripción registrada. Revise su correo para confirmar.';
+        }
+        form.reset();
+      });
+    });
+  </script>
+</BaseLayout>

@@ -1,0 +1,83 @@
+---
+interface Props {
+  seed: string;
+  alt?: string;
+  class?: string;
+}
+const { seed, alt = '' } = Astro.props;
+
+function hash(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h);
+}
+
+const h = hash(seed);
+const variant = h % 4;
+const shift = h % 60;
+const palettes = [
+  ['#071c39', '#12294a', '#cdbfe3'],
+  ['#1f3d2b', '#2f6f4e', '#e8e2d4'],
+  ['#3a2a1c', '#8a5a2b', '#f2e7d8'],
+  ['#284059', '#4c80a9', '#fdd835'],
+];
+const [bg, mid, accent] = palettes[variant];
+const label = alt.trim();
+---
+
+<svg class="cover-svg" viewBox="0 0 600 400" role="img" aria-label={alt} preserveAspectRatio="xMidYMid slice">
+  <rect width="600" height="400" fill={bg} />
+  <rect width="600" height="400" fill={mid} opacity="0.35" y={200 + (shift % 40)} height="200" />
+  {
+    variant === 0 && (
+      <g>
+        <path d={`M0 ${300 - (shift % 40)} L140 ${190 - (shift % 30)} L260 ${268} L400 ${160 + (shift % 25)} L600 ${286} L600 400 L0 400 Z`} fill={mid} />
+        <path d={`M0 ${340 - (shift % 20)} L180 ${252} L330 ${320} L470 ${236 + (shift % 20)} L600 ${318} L600 400 L0 400 Z`} fill={bg} opacity="0.72" />
+        <circle cx={470} cy={96} r={38} fill={accent} opacity="0.9" />
+      </g>
+    )
+  }
+  {
+    variant === 1 && (
+      <g stroke={accent} fill="none" strokeWidth="7" strokeLinecap="round">
+        <path d="M170 140 q18 -34 0 -66" />
+        <path d="M230 140 q18 -34 0 -66" />
+        <path d="M290 140 q18 -34 0 -66" />
+        <path d="M132 176 h196 v52 a98 78 0 0 1 -196 0 z" fill={accent} stroke="none" />
+        <path d="M328 190 h34 a34 34 0 0 1 -34 62" />
+      </g>
+    )
+  }
+  {
+    variant === 2 && (
+      <g>
+        <ellipse cx={300} cy={214} rx={128} ry={92} fill={accent} opacity="0.92" />
+        <path d={`M300 128 q46 ${60 + (shift % 20)} 0 ${172} q-46 -${60 + (shift % 20)} 0 -172`} fill={bg} />
+        <circle cx={118} cy={112} r={46} fill={mid} />
+        <circle cx={486} cy={304} r={62} fill={mid} opacity="0.8" />
+      </g>
+    )
+  }
+  {
+    variant === 3 && (
+      <g stroke={accent} fill="none" strokeWidth="6" opacity="0.9">
+        <path d={`M0 ${150 + shift} q75 -40 150 0 t150 0 t150 0 t150 0`} />
+        <path d={`M0 ${214 + shift} q75 -40 150 0 t150 0 t150 0 t150 0`} />
+        <path d={`M0 ${278 + shift} q75 -40 150 0 t150 0 t150 0 t150 0`} />
+        <rect x="236" y="120" width="128" height="150" rx="12" fill={accent} stroke="none" opacity="0.95" />
+      </g>
+    )
+  }
+  <rect x="0" y="0" width="600" height="400" fill="none" stroke={accent} strokeWidth="2" opacity="0.35" />
+</svg>
+
+<style>
+  .cover-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+</style>

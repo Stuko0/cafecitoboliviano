@@ -1,0 +1,19 @@
+---
+interface Props {
+  page: number;
+  totalPages: number;
+  basePath: string;
+}
+const { page, totalPages, basePath } = Astro.props;
+const href = (n: number) => (n === 1 ? basePath : `${basePath}pagina/${n}/`);
+const pages: number[] = [];
+for (let i = 1; i <= totalPages; i++) pages.push(i);
+---
+
+<nav class="pagination" aria-label="Paginación">
+  {page > 1 ? <a href={href(page - 1)}>Anterior</a> : <span class="is-disabled">Anterior</span>}
+  {pages.map((n) =>
+    n === page ? <span aria-current="page">{n}</span> : <a href={href(n)}>{n}</a>,
+  )}
+  {page < totalPages ? <a href={href(page + 1)}>Siguiente</a> : <span class="is-disabled">Siguiente</span>}
+</nav>

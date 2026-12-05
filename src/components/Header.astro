@@ -1,0 +1,170 @@
+---
+import Icon from './Icon.astro';
+import { groups } from '../data';
+
+const nav = [
+  {
+    label: 'Acerca de',
+    href: '/nosotros/',
+    children: [
+      { label: 'Quiénes somos', href: '/nosotros/' },
+      { label: 'Valores y política editorial', href: '/valores/' },
+      { label: 'Escriba para nosotros', href: '/escribenos/' },
+    ],
+  },
+  ...groups.map((g) => ({
+    label: g.name,
+    href: `/seccion/${g.subsections[0].slug}/`,
+    children: g.subsections.map((s) => ({
+      label: s.name,
+      href: `/seccion/${s.slug}/`,
+      children: s.categories.map((c) => ({
+        label: c.name,
+        href: `/categoria/${c.slug}/`,
+      })),
+    })),
+  })),
+  { label: 'Bolsa de trabajo', href: '/empleos/' },
+  {
+    label: 'Más',
+    href: '/eventos/',
+    children: [
+      { label: 'Eventos de café', href: '/eventos/' },
+      { label: 'Boletín del viernes', href: '/boletin/' },
+      { label: 'Buscar en el sitio', href: '/buscar/' },
+    ],
+  },
+  { label: 'Contacto', href: '/contacto/' },
+];
+---
+
+<header class="site-header">
+  <a class="skip-link" href="#contenido">Saltar al contenido</a>
+
+  <div class="topbar">
+    <div class="container topbar__inner">
+      <div class="topbar__socials">
+        <a href="https://instagram.com/cafecitoboliviano" aria-label="Instagram"><Icon name="instagram" /></a>
+        <a href="https://facebook.com/cafecitoboliviano" aria-label="Facebook"><Icon name="facebook" /></a>
+        <a href="https://linkedin.com/company/cafecitoboliviano" aria-label="LinkedIn"><Icon name="linkedin" /></a>
+        <a href="https://x.com/cafecitoboliviano" aria-label="X"><Icon name="x" /></a>
+        <a href="/rss.xml" aria-label="RSS"><Icon name="rss" /></a>
+      </div>
+      <div class="topbar__right">
+        <span class="topbar__hide-sm">Bolivia</span>
+        <span class="topbar__sep topbar__hide-sm">/</span>
+        <a href="/boletin/">Boletín</a>
+        <a href="/buscar/">Buscar</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="masthead">
+    <div class="container masthead__inner">
+      <div class="masthead__side">
+        <button class="icon-btn" type="button" data-search-toggle aria-label="Abrir buscador" aria-expanded="false">
+          <Icon name="search" />
+        </button>
+      </div>
+      <p class="masthead__brand">
+        <a href="/">Cafecito Boliviano</a>
+        <span>De la finca a la taza</span>
+      </p>
+      <div class="masthead__side masthead__side--right">
+        <a class="btn btn--pill-white" href="/boletin/">Suscríbase</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="search-panel" data-search-panel>
+    <div class="container">
+      <form action="/buscar/" method="get" role="search">
+        <label class="visually-hidden" for="q-header">Buscar artículos</label>
+        <input id="q-header" type="search" name="q" placeholder="Buscar artículos, categorías o autores" autocomplete="off" />
+        <button class="btn btn--pill-white" type="submit">Buscar</button>
+      </form>
+    </div>
+  </div>
+
+  <nav class="mainnav" aria-label="Principal">
+    <div class="container">
+      <button class="icon-btn mainnav__toggle" type="button" data-nav-toggle aria-label="Abrir menú" aria-expanded="false">
+        <Icon name="menu" />
+      </button>
+      <ul class="mainnav__list" data-nav-list>
+        {
+          nav.map((item) => (
+            <li data-nav-item>
+              <a href={item.href}>{item.label}</a>
+              {item.children && (
+                <ul class="dropdown">
+                  {item.children.map((child) => (
+                    <li data-nav-item>
+                      <a href={child.href}>{child.label}</a>
+                      {child.children && (
+                        <ul class="dropdown">
+                          {child.children.map((leaf) => (
+                            <li>
+                              <a href={leaf.href}>{leaf.label}</a>
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </li>
+          ))
+        }
+        <li><a class="is-cta" href="/anunciate/">Anúnciese</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<script>
+  const navList = document.querySelector('[data-nav-list]');
+  const navToggle = document.querySelector('[data-nav-toggle]');
+  const searchPanel = document.querySelector('[data-search-panel]');
+  const searchToggle = document.querySelector('[data-search-toggle]');
+
+  navToggle?.addEventListener('click', () => {
+    const open = navList?.classList.toggle('is-open');
+    navToggle.setAttribute('aria-expanded', String(Boolean(open)));
+  });
+
+  document.querySelectorAll('[data-nav-item] > button[data-subtoggle]').forEach(() => {});
+
+  searchToggle?.addEventListener('click', () => {
+    const open = searchPanel?.classList.toggle('is-open');
+    searchToggle.setAttribute('aria-expanded', String(Boolean(open)));
+    if (open) {
+      const input = searchPanel?.querySelector('input');
+      if (input instanceof HTMLInputElement) input.focus();
+    }
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      searchPanel?.classList.remove('is-open');
+      searchToggle?.setAttribute('aria-expanded', 'false');
+    }
+  });
+
+  if (window.matchMedia('(max-width: 991.98px)').matches) {
+    document.querySelectorAll('[data-nav-item]').forEach((item) => {
+      const link = item.querySelector(':scope > a');
+      const submenu = item.querySelector(':scope > .dropdown');
+      if (!link || !submenu) return;
+      link.addEventListener('click', (e) => {
+        if (window.matchMedia('(max-width: 991.98px)').matches && submenu.querySelector('a')) {
+          if (!item.classList.contains('is-open')) {
+            e.preventDefault();
+            item.classList.add('is-open');
+          }
+        }
+      });
+    });
+  }
+</script>

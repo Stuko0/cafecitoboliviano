@@ -1,0 +1,30 @@
+---
+import ArticleCard from './ArticleCard.astro';
+import type { Subsection } from '../data';
+import { postsInSubsection } from '../data';
+
+interface Props {
+  subsection: Subsection;
+  limit?: number;
+  stacked?: boolean;
+}
+const { subsection, limit = 4, stacked = false } = Astro.props;
+const list = postsInSubsection(subsection).slice(0, limit);
+const columns = stacked
+  ? 'card-grid card-grid--1'
+  : list.length >= 3
+    ? 'card-grid'
+    : list.length === 2
+      ? 'card-grid card-grid--2'
+      : 'card-grid';
+---
+
+<section class="section-block">
+  <div class="block-title">
+    <h2><a href={`/seccion/${subsection.slug}/`}>{subsection.name}</a></h2>
+    <a class="block-title__more" href={`/seccion/${subsection.slug}/`}>Ver más</a>
+  </div>
+  <div class={columns}>
+    {list.map((post) => <ArticleCard post={post} showExcerpt={!stacked} />)}
+  </div>
+</section>

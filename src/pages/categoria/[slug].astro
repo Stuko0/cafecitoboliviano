@@ -1,0 +1,44 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import ArticleCard from '../../components/ArticleCard.astro';
+import PostRow from '../../components/PostRow.astro';
+import Pagination from '../../components/Pagination.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import { categories, categoryCount, postsInCategory, settings } from '../../data';
+
+export async function getStaticPaths() {
+  return categories.map((category) => ({
+    params: { slug: category.slug },
+    props: { category },
+  }));
+}
+
+const { category } = Astro.props;
+const perPage = settings.postsPerPage;
+const list = postsInCategory(category.slug);
+const totalPages = Math.max(1, Math.ceil(list.length / perPage));
+const pageList = list.slice(0, perPage);
+---
+
+<BaseLayout title={category.name} description={category.description}>
+  <div class="container">
+    <div class="archive-header" style="padding-top:26px;">
+      <span class="card__kicker">Categoría</span>
+      <h1>{category.name}</h1>
+      <p>{category.description} · {categoryCount(category.slug)} artículos</p>
+    </div>
+
+    <AdSlot variant="mid" label="Barra intermedia" />
+
+    <div class="site-content">
+      <div class="content-area">
+        <div class="post-list">
+          {pageList.map((post) => <PostRow post={post} />)}
+        </div>
+        {totalPages > 1 && <Pagination page={1} totalPages={totalPages} basePath={`/categoria/${category.slug}/`} />}
+      </div>
+      <Sidebar variant="home" />
+    </div>
+  </div>
+</BaseLayout>

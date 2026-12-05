@@ -1,0 +1,41 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AdSlot from './AdSlot.astro';
+import Body from './Body.astro';
+import Sidebar from './Sidebar.astro';
+import { formatDateLong, getPage } from '../data';
+
+interface Props {
+  slug: string;
+  showSidebar?: boolean;
+}
+const { slug, showSidebar = true } = Astro.props;
+const page = getPage(slug);
+
+if (!page) {
+  throw new Error(`Página no encontrada: ${slug}`);
+}
+---
+
+<BaseLayout title={page.seo.title} description={page.seo.description}>
+  <div class="page-hero">
+    <div class="container">
+      <span class="card__kicker" style="color:var(--lav);">Página</span>
+      <h1>{page.title}</h1>
+      <p>{page.deck}</p>
+      <p style="margin-top:14px;font-size:13px;color:rgba(255,255,255,0.65);">
+        Última actualización: {formatDateLong(page.updated)}
+      </p>
+    </div>
+  </div>
+
+  <div class="container">
+    <AdSlot variant="header" label="Cabecera principal" />
+    <div class={showSidebar ? 'site-content' : 'site-content site-content--wide'}>
+      <div class="content-area prose-page">
+        <Body blocks={page.body} />
+      </div>
+      {showSidebar && <Sidebar variant="home" />}
+    </div>
+  </div>
+</BaseLayout>

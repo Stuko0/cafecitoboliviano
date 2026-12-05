@@ -1,0 +1,112 @@
+---
+import BaseLayout from '../../../layouts/BaseLayout.astro';
+import AdSlot from '../../../components/AdSlot.astro';
+import Avatar from '../../../components/Avatar.astro';
+import AuthorBox from '../../../components/AuthorBox.astro';
+import Body from '../../../components/Body.astro';
+import Breadcrumb from '../../../components/Breadcrumb.astro';
+import Comments from '../../../components/Comments.astro';
+import Cover from '../../../components/Cover.astro';
+import RelatedPosts from '../../../components/RelatedPosts.astro';
+import ShareBar from '../../../components/ShareBar.astro';
+import Sidebar from '../../../components/Sidebar.astro';
+import {
+  formatDateLong,
+  getAuthor,
+  getCategory,
+  getPost,
+  getTag,
+  postUrl,
+  published,
+  relatedPosts,
+} from '../../../data';
+
+export async function getStaticPaths() {
+  return published.map((post) => {
+    const d = new Date(post.date);
+    return {
+      params: {
+        year: String(d.getUTCFullYear()),
+        month: String(d.getUTCMonth() + 1).padStart(2, '0'),
+        slug: post.slug,
+      },
+      props: { post },
+    };
+  });
+}
+
+const { post } = Astro.props;
+const category = getCategory(post.category);
+const author = getAuthor(post.author);
+const related = relatedPosts(post, 3);
+const postTags = post.tags.map((t) => getTag(t)).filter(Boolean);
+const structured = {
+  '@context': 'https://schema.org',
+  '@type': 'BlogPosting',
+  headline: post.title,
+  datePublished: post.date,
+  author: { '@type': 'Person', name: author?.name ?? 'Redacción' },
+  publisher: { '@type': 'Organization', name: 'Cafecito Boliviano' },
+  description: post.deck,
+};
+---
+
+<BaseLayout title={post.seo.title} description={post.seo.description} type="article">
+  <script slot="head" is:inline type="application/ld+json" set:html={JSON.stringify(structured)} />
+
+  <Breadcrumb items={category ? [{ label: category.name, href: `/categoria/${category.slug}/` }, { label: post.title }] : [{ label: post.title }]} />
+
+  <div class="container">
+    <AdSlot variant="header" label="Cabecera principal" />
+
+    <div class="site-content">
+      <div class="content-area">
+        <article class="article">
+          <header class="article-header">
+            {category && <a class="article-header__kicker" href={`/categoria/${category.slug}/`}>{category.name}</a>}
+            <h1>{post.title}</h1>
+            <p class="article-header__deck">{post.deck}</p>
+            <div class="article-meta">
+              {author && (
+                <span class="article-meta__author">
+                  <Avatar name={author.name} size={38} />
+                  <a href={`/author/${author.slug}/`}>{author.name}</a>
+                </span>
+              )}
+              <span class="article-meta__sep">|</span>
+              <time datetime={post.date}>{formatDateLong(post.date)}</time>
+              <span class="article-meta__sep">|</span>
+              <span class="reading-time">{post.readingMinutes} min de lectura</span>
+              {post.sponsored && <span class="pill pill--amber">Contenido patrocinado</span>}
+            </div>
+          </header>
+
+          <figure class="article-hero">
+            <Cover seed={post.coverSeed} alt={post.coverAlt} />
+          </figure>
+          <p class="article-caption">{post.coverAlt}. Imagen ilustrativa de demostración.</p>
+
+          <ShareBar />
+
+          <Body blocks={post.body} />
+
+          <ShareBar />
+
+          {author && <AuthorBox author={author} />}
+
+          {postTags.length > 0 && (
+            <div class="tag-list">
+              {postTags.map((tag) => tag && <a href={`/buscar/?q=${tag.slug}`}>#{tag.name}</a>)}
+            </div>
+          )}
+
+          <Comments slug={post.slug} />
+
+          <RelatedPosts posts={related} />
+        </article>
+      </div>
+
+      <Sidebar variant="article" />
+    </div>
+  </div>
+</BaseLayout>

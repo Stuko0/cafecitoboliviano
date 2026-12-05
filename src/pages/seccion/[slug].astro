@@ -1,0 +1,49 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import AdSlot from '../../components/AdSlot.astro';
+import PostRow from '../../components/PostRow.astro';
+import Sidebar from '../../components/Sidebar.astro';
+import { groups, postsInSubsection } from '../../data';
+
+export async function getStaticPaths() {
+  return groups.flatMap((group) =>
+    group.subsections.map((sub) => ({
+      params: { slug: sub.slug },
+      props: { sub, group },
+    })),
+  );
+}
+
+const { sub, group } = Astro.props;
+const list = postsInSubsection(sub);
+---
+
+<BaseLayout title={sub.name} description={`${sub.name}: ${group.name}. ${list.length} artículos en Cafecito Boliviano.`}>
+  <div class="container">
+    <div class="archive-header" style="padding-top:26px;">
+      <span class="card__kicker">{group.name}</span>
+      <h1>{sub.name}</h1>
+      <p>{list.length} artículos publicados en esta sección.</p>
+    </div>
+
+    <AdSlot variant="mid" label="Barra intermedia" />
+
+    <div class="site-content">
+      <div class="content-area">
+        {
+          list.length === 0 ? (
+            <div class="empty-state">
+              <h3>Sin artículos en esta sección</h3>
+              <p>La sección todavía no tiene publicaciones. Consulte el inicio para lo más reciente.</p>
+            </div>
+          ) : (
+            <div class="post-list">
+              {list.map((post) => <PostRow post={post} />)}
+            </div>
+          )
+        }
+      </div>
+      <Sidebar variant="home" />
+    </div>
+  </div>
+</BaseLayout>

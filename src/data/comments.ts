@@ -1,0 +1,16 @@
+import type { Comment } from './types';
+
+export const comments: Comment[] = [
+  { id: 'cm1', postSlug: 'precio-referencia-cafe-noviembre-2026', author: 'Lucía Mamani', email: 'lucia.mamani@correo.bo', date: '2026-12-03T11:20:00', status: 'Aprobado', content: 'Buena síntesis. Falta mencionar el efecto del tipo de cambio en los empaques, que es donde más nos golpea a las tostadurías chicas.' },
+  { id: 'cm2', postSlug: 'precio-referencia-cafe-noviembre-2026', author: 'Rolando Pérez', email: 'rperez@correo.bo', date: '2026-12-03T16:05:00', status: 'Pendiente', content: '¿Tienen la serie completa del precio de referencia de los últimos doce meses? Serviría para armar la planificación de compra.' },
+  { id: 'cm3', postSlug: 'guia-origen-caranavi-cafe-unico', author: 'Andrea Salas', email: 'asalas@correo.bo', date: '2026-12-02T10:40:00', status: 'Aprobado', content: 'Excelente guía. Visité dos fincas en junio y esto coincide con lo que vi, sobre todo en el tema del secado.' },
+  { id: 'cm4', postSlug: 'guia-origen-caranavi-cafe-unico', author: 'Marco Villarroel', email: 'mvillarroel@correo.bo', date: '2026-12-02T19:12:00', status: 'Pendiente', content: '¿Podrían agregar el mapa de las zonas altas? Ayudaría mucho para planificar una visita.' },
+  { id: 'cm5', postSlug: 'v60-paso-a-paso-taza-consistente', author: 'Camila Rojas', email: 'crojas@correo.bo', date: '2026-11-17T09:05:00', status: 'Aprobado', content: 'Lo probé con agua filtrada y la diferencia es enorme. No lo había notado.' },
+  { id: 'cm6', postSlug: 'v60-paso-a-paso-taza-consistente', author: 'spam seo', email: 'spam@ejemplo.com', date: '2026-11-18T03:11:00', status: 'Spam', content: 'Visite mi sitio para más ofertas de café barato con envío gratis.' },
+  { id: 'cm7', postSlug: 'cafe-presidencial-2026-como-se-evalua', author: 'Pedro Colque', email: 'pcolque@correo.bo', date: '2026-11-23T14:30:00', status: 'Aprobado', content: 'Inscribimos un lote el año pasado y perdimos por secado. Esto explica exactamente lo que pasó.' },
+  { id: 'cm8', postSlug: 'cafe-presidencial-2026-como-se-evalua', author: 'Natalia Guzmán', email: 'nguzman@correo.bo', date: '2026-11-24T08:50:00', status: 'Pendiente', content: '¿Habrá fecha de inscripción para este año? No la encontré en el sitio.' },
+  { id: 'cm9', postSlug: 'costos-cafeteria-que-mide-gerente', author: 'Iván Terceros', email: 'iterceros@correo.bo', date: '2026-11-06T12:15:00', status: 'Aprobado', content: 'Las cuatro cifras están bien, pero agregaría el costo de insumos de limpieza: en nuestro caso pesa más de lo esperado.' },
+  { id: 'cm10', postSlug: 'empaques-tostaduria-pequena', author: 'Sofía Ávila', email: 'savila@correo.bo', date: '2026-11-18T17:44:00', status: 'Aprobado', content: '¿Recomiendan algún proveedor local de bolsas con válvula? Estamos buscando y los precios varían mucho.' },
+  { id: 'cm11', postSlug: 'resumen-noticias-cafe-5-diciembre-2026', author: 'Germán Aguilar', email: 'gaguilar@correo.bo', date: '2026-12-04T18:22:00', status: 'Pendiente', content: 'Sigan con los resúmenes, es lo primero que leo los viernes.' },
+  { id: 'cm12', postSlug: 'agua-preparacion-cafe-casa', author: 'Elisa Fernández', email: 'efernandez@correo.bo', date: '2026-11-26T21:03:00', status: 'Papelera', content: 'Mensaje duplicado eliminado por error de moderación.' },
+];

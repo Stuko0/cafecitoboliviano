@@ -1,0 +1,31 @@
+---
+import Cover from './Cover.astro';
+import type { Post } from '../data';
+import { formatDateShort, getCategory, getAuthor, postUrl } from '../data';
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const category = getCategory(post.category);
+const author = getAuthor(post.author);
+---
+
+<article class="post-row">
+  <a class="post-row__media" href={postUrl(post)} tabindex="-1" aria-hidden="true">
+    <Cover seed={post.coverSeed} alt={post.coverAlt} />
+  </a>
+  <div>
+    {category && <a class="card__kicker" href={`/categoria/${category.slug}/`}>{category.name}</a>}
+    <h2 class="post-row__title"><a href={postUrl(post)}>{post.title}</a></h2>
+    <p class="post-row__excerpt">{post.deck}</p>
+    <p class="card__meta">
+      {author && <a href={`/author/${author.slug}/`}>{author.name}</a>}
+      <span class="dot">·</span>
+      <time datetime={post.date}>{formatDateShort(post.date)}</time>
+      <span class="dot">·</span>
+      <span>{post.readingMinutes} min de lectura</span>
+      {post.sponsored && <span class="pill pill--amber">Patrocinado</span>}
+    </p>
+  </div>
+</article>

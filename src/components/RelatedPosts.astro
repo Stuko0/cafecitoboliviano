@@ -1,0 +1,19 @@
+---
+import ArticleCard from './ArticleCard.astro';
+import type { Post } from '../data';
+
+interface Props {
+  posts: Post[];
+  title?: string;
+}
+const { posts, title = 'Artículos relacionados' } = Astro.props;
+---
+
+<section class="related-posts">
+  <div class="block-title">
+    <h2>{title}</h2>
+  </div>
+  <div class="card-grid">
+    {posts.map((post) => <ArticleCard post={post} />)}
+  </div>
+</section>

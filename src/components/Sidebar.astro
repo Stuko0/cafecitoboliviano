@@ -1,0 +1,62 @@
+---
+import AdSlot from './AdSlot.astro';
+import SubscribeBox from './SubscribeBox.astro';
+import Cover from './Cover.astro';
+import { categories, categoryCount, formatDateShort, recentPosts } from '../data';
+
+interface Props {
+  variant?: 'home' | 'article';
+}
+const { variant = 'home' } = Astro.props;
+const top = [...categories].sort((a, b) => categoryCount(b.slug) - categoryCount(a.slug)).slice(0, 10);
+const mini = recentPosts(5);
+---
+
+<aside class="widget-area" aria-label="Barra lateral">
+  <div>
+    <AdSlot variant="sidebar" label="Barra lateral" />
+    <SubscribeBox />
+    <section class="widget">
+      <h2 class="widget__title">Categorías</h2>
+      <ul class="cat-menu">
+        {top.map((c) => (
+          <li>
+            <a href={`/categoria/${c.slug}/`}>{c.name}<span>{categoryCount(c.slug)}</span></a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </div>
+  <div>
+    {variant === 'article' && (
+      <section class="widget">
+        <h2 class="widget__title">Lo más reciente</h2>
+        <ul class="mini-list">
+          {mini.map((p) => (
+            <li>
+              <a class="mini-list__media" href={`/${p.date.slice(0, 4)}/${p.date.slice(5, 7)}/${p.slug}/`} tabindex="-1" aria-hidden="true">
+                <Cover seed={p.coverSeed} alt="" />
+              </a>
+              <div>
+                <a href={`/${p.date.slice(0, 4)}/${p.date.slice(5, 7)}/${p.slug}/`}>{p.title}</a>
+                <time datetime={p.date}>{formatDateShort(p.date)}</time>
+              </div>
+            </li>
+          ))}
+        </ul>
+      </section>
+    )}
+    <AdSlot variant="sidebar" label="Barra lateral secundaria" />
+    <section class="widget">
+      <h2 class="widget__title">Secciones</h2>
+      <ul class="cat-menu">
+        <li><a href="/seccion/produccion-y-comercio/">Producción y Comercio</a></li>
+        <li><a href="/seccion/tostado/">Tostado</a></li>
+        <li><a href="/seccion/cafeterias-y-baristas/">Cafeterías y Baristas</a></li>
+        <li><a href="/seccion/esenciales-del-cafe/">Esenciales del Café</a></li>
+        <li><a href="/seccion/resumen-semanal/">Resumen semanal</a></li>
+        <li><a href="/seccion/mercado-y-precios/">Mercado y Precios</a></li>
+      </ul>
+    </section>
+  </div>
+</aside>
