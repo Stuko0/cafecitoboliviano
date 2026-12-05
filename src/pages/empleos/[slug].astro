@@ -50,7 +50,7 @@ const others = activeJobs().filter((j) => j.slug !== job.slug).slice(0, 3);
                 <a href={`mailto:${job.applyEmail}`}> {job.applyEmail}</a>
                 {' '}indicando el puesto en el asunto. La vacante se retira al cubrirse.
               </p>
-              <div class="share-bar">
+              <div class="btn-row">
                 <a class="btn btn--navy" href={`mailto:${job.applyEmail}`}>Postular por correo</a>
                 <a class="btn btn--outline" href="/empleos/">Ver todas las vacantes</a>
               </div>

@@ -78,6 +78,35 @@ def main():
         check("inicio: tarjetas", page.locator(".card").count() >= 9, page.locator(".card").count())
         check("inicio: tiles", page.locator(".tile").count() == 4, page.locator(".tile").count())
 
+        # menú desplegable de tres niveles
+        item = page.locator("nav .mainnav__list > li").nth(1)
+        item.hover()
+        page.wait_for_timeout(300)
+        sub = item.locator(".dropdown > li").first
+        sub.hover()
+        page.wait_for_timeout(300)
+        menu = page.evaluate("""() => {
+            const li = document.querySelectorAll('nav .mainnav__list > li')[1];
+            const d3 = li.querySelector('.dropdown > li > .dropdown');
+            if (!d3) return null;
+            const as = Array.from(d3.querySelectorAll('a'));
+            return {
+                total: as.length,
+                vacios: as.filter(a => !a.textContent.trim()).length,
+                hrefs: as.filter(a => !/^\/categoria\/[a-z0-9-]+\/$/.test(a.getAttribute('href') || '')).length,
+                visible: getComputedStyle(d3).visibility === 'visible',
+            };
+        }""")
+        check("menú: tercer nivel visible", bool(menu) and menu["visible"], menu)
+        check("menú: tercer nivel con textos", bool(menu) and menu["vacios"] == 0, menu)
+        check("menú: enlaces de categoría válidos", bool(menu) and menu["hrefs"] == 0, menu)
+
+        # grid de secciones del inicio
+        stacks = page.locator(".stack-list .compact-card").count()
+        check("inicio: tarjetas compactas en las secciones", stacks >= 6, stacks)
+        heights = page.evaluate("""() => Array.from(document.querySelectorAll('.section-group .card-grid > .section-group__col')).map(c => Math.round(c.getBoundingClientRect().height))""")
+        check("inicio: columnas parejas", bool(heights) and (max(heights) - min(heights)) <= 160, heights)
+
         # marca
         check("marca: título", "Café Posdata" in page.title(), page.title())
         check("marca: logotipo", page.evaluate("() => { const i = document.querySelector('.masthead__brand img'); return i ? i.naturalWidth > 0 : false; }"))
@@ -103,7 +132,14 @@ def main():
         page.click("[data-sidebar-fold]")
         page.wait_for_timeout(300)
         trigger = page.evaluate("() => { const t = document.querySelector('.sidebar-trigger'); return { pos: getComputedStyle(t).position, col: getComputedStyle(document.querySelector('.widget-area')).display }; }")
-        check("columna: disparador en el flujo", trigger["pos"] == "static", trigger)
+        check("columna: disparador superpuesto al contenido", trigger["pos"] == "absolute", trigger)
+        franja = page.evaluate("""() => {
+            const w = document.querySelector('.sidebar-trigger-wrap');
+            const b = document.querySelector('.sidebar-trigger');
+            return { altoWrap: Math.round(w.getBoundingClientRect().height), posBoton: getComputedStyle(b).position };
+        }""")
+        check("columna: sin franja blanca", franja["altoWrap"] <= 1, franja)
+        check("columna: disparador superpuesto al contenido", franja["posBoton"] == "absolute", franja["posBoton"])
         check("columna: plegada oculta", trigger["col"] == "none", trigger["col"])
 
         copy_trigger = page.evaluate("() => document.querySelector('[data-sidebar-open]').textContent.trim().toLowerCase()")
@@ -169,6 +205,10 @@ def main():
         page.wait_for_timeout(300)
         after = page.locator(".job-row").count()
         check("empleos: filtro por categoría", 0 < after < before, f"{before}->{after}")
+
+        page.goto(BASE + "/anunciate/", wait_until="networkidle")
+        sizes = page.evaluate("""() => Array.from(document.querySelectorAll('.btn-row a.btn')).map(a => { const r = a.getBoundingClientRect(); return [Math.round(r.width), Math.round(r.height)]; })""")
+        check("anunciate: botones con tamaño de botón", bool(sizes) and all(w > 140 and h >= 34 for w, h in sizes), sizes)
 
         page.goto(BASE + "/eventos/", wait_until="networkidle")
         check("eventos: listado", page.locator(".event-row").count() >= 5, page.locator(".event-row").count())

@@ -1,6 +1,8 @@
 ---
 import Icon from './Icon.astro';
-import { groups } from '../data';
+import { categories, groups } from '../data';
+
+const categoryBySlug = new Map(categories.map((c) => [c.slug, c]));
 
 const nav = [
   {
@@ -18,9 +20,9 @@ const nav = [
     children: g.subsections.map((s) => ({
       label: s.name,
       href: `/seccion/${s.slug}/`,
-      children: s.categories.map((c) => ({
-        label: c.name,
-        href: `/categoria/${c.slug}/`,
+      children: s.categories.map((slug) => ({
+        label: categoryBySlug.get(slug)?.name ?? slug,
+        href: `/categoria/${slug}/`,
       })),
     })),
   })),

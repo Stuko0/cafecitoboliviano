@@ -1,19 +1,43 @@
 ---
 import SectionBlock from './SectionBlock.astro';
-import type { SectionGroup } from '../data';
+import type { Post, SectionGroup } from '../data';
+import { postsInSubsection, published } from '../data';
 
 interface Props {
   group: SectionGroup;
+  limit?: number;
 }
-const { group } = Astro.props;
+const { group, limit = 3 } = Astro.props;
+
+const used = new Set<string>();
+const columns: { sub: SectionGroup['subsections'][number]; posts: Post[] }[] = group.subsections.map((sub) => {
+  const own = postsInSubsection(sub).slice(0, limit);
+  own.forEach((p) => used.add(p.slug));
+  return { sub, posts: own };
+});
+
+// Completa las columnas cortas con piezas de la misma sección para igualar alturas.
+const pool = published.filter(
+  (p) => !used.has(p.slug) && group.subsections.some((sub) => sub.categories.includes(p.category)),
+);
+for (const column of columns) {
+  while (column.posts.length < limit && pool.length > 0) {
+    const next = pool.shift();
+    if (!next || used.has(next.slug)) continue;
+    used.add(next.slug);
+    column.posts.push(next);
+  }
+}
+
+const cols = columns.length <= 2 ? 'card-grid card-grid--2' : 'card-grid';
 ---
 
 <section class="section-group">
   <h2 class="section-group__label">{group.name}</h2>
-  <div class="card-grid">
-    {group.subsections.map((sub) => (
+  <div class={cols}>
+    {columns.map(({ sub, posts }) => (
       <div class="section-group__col">
-        <SectionBlock subsection={sub} stacked />
+        <SectionBlock subsection={sub} posts={posts} limit={limit} stacked />
       </div>
     ))}
   </div>

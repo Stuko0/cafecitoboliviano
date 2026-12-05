@@ -1,22 +1,18 @@
 ---
 import ArticleCard from './ArticleCard.astro';
-import type { Subsection } from '../data';
+import CompactCard from './CompactCard.astro';
+import type { Post, Subsection } from '../data';
 import { postsInSubsection } from '../data';
 
 interface Props {
   subsection: Subsection;
   limit?: number;
   stacked?: boolean;
+  posts?: Post[];
 }
-const { subsection, limit = 4, stacked = false } = Astro.props;
-const list = postsInSubsection(subsection).slice(0, limit);
-const columns = stacked
-  ? 'card-grid card-grid--1'
-  : list.length >= 3
-    ? 'card-grid'
-    : list.length === 2
-      ? 'card-grid card-grid--2'
-      : 'card-grid';
+const { subsection, limit = 3, stacked = false, posts } = Astro.props;
+const list = (posts ?? postsInSubsection(subsection)).slice(0, limit);
+const columns = list.length >= 3 ? 'card-grid' : list.length === 2 ? 'card-grid card-grid--2' : 'card-grid';
 ---
 
 <section class="section-block">
@@ -24,7 +20,16 @@ const columns = stacked
     <h2><a href={`/seccion/${subsection.slug}/`}>{subsection.name}</a></h2>
     <a class="block-title__more" href={`/seccion/${subsection.slug}/`}>Ver más</a>
   </div>
-  <div class={columns}>
-    {list.map((post) => <ArticleCard post={post} showExcerpt={!stacked} />)}
-  </div>
+
+  {stacked ? (
+    <div class="stack-list">
+      {list.map((post, index) =>
+        index === 0 ? <ArticleCard post={post} showExcerpt={false} /> : <CompactCard post={post} />,
+      )}
+    </div>
+  ) : (
+    <div class={columns}>
+      {list.map((post) => <ArticleCard post={post} />)}
+    </div>
+  )}
 </section>

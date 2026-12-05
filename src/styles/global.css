@@ -610,16 +610,21 @@ p { margin: 0 0 18px; }
 }
 
 .sidebar-trigger-wrap {
+  position: relative;
   display: none;
-  justify-content: flex-end;
-  padding-top: 14px;
+  height: 0;
+  padding: 0;
 }
 
 body.is-sidebar-folded .sidebar-trigger-wrap {
-  display: flex;
+  display: block;
 }
 
 .sidebar-trigger {
+  position: absolute;
+  right: 20px;
+  top: 14px;
+  z-index: 40;
   display: inline-flex;
   align-items: center;
   gap: 9px;
@@ -2328,4 +2333,119 @@ body.is-drawer-open .sidebar-fold {
   text-transform: uppercase;
   color: #b9b9bc;
   margin-bottom: 14px;
+}
+
+
+/* ---------------------------------------------------------------- bloques de sección del inicio */
+
+.section-group > .card-grid,
+.section-group > .card-grid--2 {
+  align-items: start;
+}
+
+.section-group__col .block-title {
+  margin-top: 0;
+}
+
+.stack-list {
+  display: grid;
+  gap: 16px;
+}
+
+.compact-card {
+  display: grid;
+  grid-template-columns: 88px minmax(0, 1fr);
+  gap: 12px;
+  align-items: start;
+  border-top: 1px solid var(--rule);
+  padding-top: 14px;
+}
+
+.compact-card__media {
+  display: block;
+  aspect-ratio: 1 / 1;
+  overflow: hidden;
+  background: var(--paper-3);
+}
+
+.compact-card__media .cover-svg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.compact-card__title {
+  font-size: 15.5px;
+  line-height: 1.32;
+  font-weight: 700;
+  letter-spacing: 0;
+  margin: 0 0 6px;
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.section-group__col .card__title {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.compact-card__title a {
+  color: var(--ink);
+}
+
+.compact-card__title a:hover {
+  color: var(--navy-2);
+}
+
+.compact-card__meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  align-items: center;
+  font-family: var(--font-ui);
+  font-size: 11.5px;
+  color: var(--meta);
+  margin: 0;
+}
+
+/* filas de botones que no son de compartir */
+
+.btn-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin: 22px 0;
+}
+
+.share-bar a.btn,
+.share-bar button.btn {
+  width: auto;
+  height: auto;
+  border-radius: 28px;
+  padding: 12px 26px;
+  border: 1px solid transparent;
+  font-family: var(--font-ui);
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.share-bar a.btn svg,
+.share-bar button.btn svg {
+  width: 16px;
+  height: 16px;
+}
+
+@media (max-width: 767.98px) {
+  .sidebar-trigger {
+    right: 12px;
+    top: 10px;
+  }
+
+  .compact-card {
+    grid-template-columns: 76px minmax(0, 1fr);
+  }
 }

@@ -1,0 +1,25 @@
+---
+import Cover from './Cover.astro';
+import type { Post } from '../data';
+import { formatDateShort, getAuthor, postUrl } from '../data';
+
+interface Props {
+  post: Post;
+}
+const { post } = Astro.props;
+const author = getAuthor(post.author);
+---
+
+<article class="compact-card">
+  <a class="compact-card__media" href={postUrl(post)} tabindex="-1" aria-hidden="true">
+    <Cover seed={post.coverSeed} alt={post.coverAlt} />
+  </a>
+  <div class="compact-card__body">
+    <h3 class="compact-card__title"><a href={postUrl(post)}>{post.title}</a></h3>
+    <p class="compact-card__meta">
+      {author && <span>{author.name}</span>}
+      <span class="dot">·</span>
+      <time datetime={post.date}>{formatDateShort(post.date)}</time>
+    </p>
+  </div>
+</article>
