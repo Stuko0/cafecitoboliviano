@@ -106,6 +106,9 @@ def main():
         check("columna: disparador en el flujo", trigger["pos"] == "static", trigger)
         check("columna: plegada oculta", trigger["col"] == "none", trigger["col"])
 
+        copy_trigger = page.evaluate("() => document.querySelector('[data-sidebar-open]').textContent.trim().toLowerCase()")
+        check("columna: el disparador dice menú", "menú" in copy_trigger, copy_trigger)
+
         top_a = page.evaluate("() => Math.round(document.querySelector('.sidebar-trigger').getBoundingClientRect().top)")
         page.mouse.wheel(0, 600)
         page.wait_for_timeout(400)
